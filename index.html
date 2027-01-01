@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bunyapa Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&amp;family=Noto+Sans+Thai:wght@400;600;700&amp;family=IBM+Plex+Sans+Thai:wght@400;600;700&amp;family=Anuphan:wght@400;600;700&amp;display=swap">
+<style>
+:root{--f:"Sarabun";--bg:#fbfdff;--ink:#1b2a41;--navy:#12305c;--blue:#1d64b5;--pale:#e8f2fc;--sky:#9ccbf2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--f),sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;padding-bottom:72px}
+h1,h2,h3{color:var(--navy);line-height:1.35}
+h1{font-size:clamp(34px,8vw,60px)}h2{font-size:clamp(26px,5vw,38px)}h3{font-size:20px;color:var(--blue)}
+p,li,h1,h2,h3{white-space:pre-line;overflow-wrap:anywhere}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.plan>div{padding:12px 0;border-top:1px solid #d5e6f8}.plan>div:first-child{border-top:0}.plan h4{color:var(--blue);font-size:16px;margin:0 0 2px}#brand .plan p{margin:0;line-height:1.6}
+.tap{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a1c38;font-size:24px;cursor:pointer}.clip:not(.has) .tap,.clip.on .tap,body.editing .tap{display:none}
+
+/* polish */
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;word-break:normal}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
+#home h1{font-size:clamp(26px,8vw,56px)}
+.cap .who{font:700 15px/1.15 var(--f),sans-serif;color:var(--navy);text-decoration:none;white-space:nowrap}
+.cap .who small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
+@media(max-width:700px){#home{text-align:center}#home>div:first-child .links{justify-content:center}#home .lead{margin-inline:auto}}
+.face{transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.face::before{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.face img{transition:box-shadow .35s}
+.face:hover,.face:focus,.face:active{transform:translateY(-8px) rotate(-1.5deg) scale(1.03)}
+.face:hover::before,.face:focus::before,.face:active::before{transform:translate(6px,6px) rotate(4deg)}
+.face:hover img,.face:focus img,.face:active img{box-shadow:0 18px 34px rgba(18,48,92,.28)}
+#works{padding:40px 0 8px;text-align:center;scroll-margin-top:80px}
+#works h2::after{margin-inline:auto}
+#works>p{color:var(--blue);font-size:15px;margin-bottom:18px}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left}
+.wg a{display:block;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #cfe2f6;text-decoration:none;box-shadow:0 8px 22px rgba(18,48,92,.08);transition:transform .25s,box-shadow .25s}
+.wg a:hover,.wg a:active{transform:translateY(-5px);box-shadow:0 16px 30px rgba(18,48,92,.18)}
+.wg a:first-child{grid-column:1/-1}
+.wg img{display:block;width:100%;height:110px;object-fit:cover}
+.wg a:first-child img{height:170px}
+.wg span{display:block;padding:10px 12px 12px}
+.wg i{font:700 11px var(--f),sans-serif;color:#fff;background:var(--navy);border-radius:6px;padding:1px 7px}
+.wg b{display:block;color:var(--navy);font-size:15px;line-height:1.35;margin-top:6px}
+.wg em{display:block;font-style:normal;font-size:12px;color:var(--blue)}
+@media(min-width:800px){.wg{grid-template-columns:repeat(5,1fr)}.wg a:first-child{grid-column:auto}.wg a:first-child img{height:110px}}
+footer#contact{position:relative;overflow:hidden;padding:72px 20px 28px;margin-top:40px;background:linear-gradient(160deg,#0d2347,#1d64b5)}
+footer#contact::before,footer#contact::after{content:"";position:absolute;border-radius:50%;background:rgba(156,203,242,.16);width:260px;height:260px;top:-90px;right:-80px}
+footer#contact::after{width:180px;height:180px;top:auto;right:auto;bottom:-60px;left:-60px}
+.end{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:36px 22px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.end .ty{display:block;font:italic 700 clamp(38px,11vw,60px)/1.2 Georgia,serif;color:var(--sky);margin-bottom:6px}
+.end p{margin-bottom:10px}
+.end .act{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:280px}
+.end .act a,.end .act #copy{display:block;width:100%;margin:0;padding:12px;border-radius:999px;font:700 15px var(--f),sans-serif;text-decoration:none;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);cursor:pointer}
+.end .act a:first-child{background:#fff;color:var(--navy);border-color:#fff}
+.up{position:relative;z-index:1;display:inline-block;margin-top:26px;color:#dbeafe;font-size:14px;text-decoration:none}
+</style>
+</head>
+<body>
+<style>
+#prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:10;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--sky))}
+.cap{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;max-width:640px;margin:12px auto 0;width:calc(100% - 24px);display:flex;align-items:center;gap:10px;padding:8px;border-radius:999px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid #cfe2f6;box-shadow:0 8px 24px rgba(18,48,92,.12)}
+.cap .sp{flex:1}
+.logo,.mail,#mb{display:grid;place-items:center;height:42px;border-radius:999px;text-decoration:none;font:700 15px var(--f),sans-serif;border:0;cursor:pointer}
+.logo{width:42px;border-radius:12px;background:var(--navy);color:#fff}
+.mail{padding:0 20px;background:var(--blue);color:#fff}
+#mb{width:42px;background:var(--pale);color:var(--navy);font-size:22px}
+#menu{position:absolute;right:0;top:calc(100% + 8px);display:grid;min-width:220px;padding:8px;background:#fff;border:1px solid #cfe2f6;border-radius:18px;box-shadow:0 12px 30px rgba(18,48,92,.16)}
+#menu[hidden]{display:none}
+#menu a{color:var(--navy);text-decoration:none;font-weight:600;padding:8px 14px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--pale)}
+.tag{font-size:14px;font-weight:700;color:var(--blue)}
+.lead{margin:8px 0 24px;max-width:70ch}
+h2::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--sky);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
+.card{background:var(--pale);border-radius:14px;padding:22px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(29,100,181,.14)}
+ul{padding-left:20px}
+.pics{margin-top:20px}.pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.wide img{aspect-ratio:16/9;object-fit:contain;background:var(--pale)}
+.hero{display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center;justify-content:space-between;padding:56px 0}
+.hero>div:first-child{flex:1 1 340px}
+.face{width:240px;margin:0 auto;position:relative}
+.face::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--sky);border-radius:18px}
+.face img{position:relative;width:240px;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}.js .rv.in{opacity:1;transform:none}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:22px;margin-top:24px;align-items:start}
+.post{background:#fff;border:1px solid #d5e6f8;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(18,48,92,.08)}
+.post .top{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pale)}
+.post .body{padding:24px}
+.post h3{font-size:24px;color:var(--navy)}
+.pill{display:inline-block;margin-bottom:12px;padding:3px 14px;border-radius:999px;background:var(--pale);border:1px solid var(--sky);color:var(--blue);font-size:14px;font-weight:700}
+.cat{color:#64789a;margin:2px 0 12px;font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:16px}
+.thumbs img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.thumbs img:only-child{aspect-ratio:auto}
+figure{margin:0;position:relative}
+.post .top{aspect-ratio:16/9}
+.post>.top[src$="pvc.jpg"]{aspect-ratio:4/3}
+.temp figcaption{position:absolute;right:10px;bottom:10px;padding:2px 12px;border-radius:999px;background:rgba(18,48,92,.85);color:#fff;font-size:13px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{padding:9px 22px;border-radius:999px;border:1.5px solid var(--blue);text-decoration:none;font-weight:700;font-size:15px}
+.links a:first-child{background:var(--blue);color:#fff}
+#brand{position:relative;isolation:isolate;padding-bottom:64px}
+#brand::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(#cfe4f8 2.5px,transparent 3px) 0 0/26px 26px,#f1f7fe}
+.bhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.st{pointer-events:none;filter:drop-shadow(0 4px 6px rgba(18,48,92,.18))}
+.bob{width:110px;animation:bob 2.4s ease-in-out infinite}
+.shop{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(50% - 50vw) 0;padding:8px max(24vw,calc(50vw - 120px)) 18px;scrollbar-width:none}
+.shop::-webkit-scrollbar{display:none}
+.item{flex:0 0 min(52vw,240px);scroll-snap-align:center;background:#fff;border:1px solid #d5e6f8;border-radius:26px;padding:10px;text-align:center;box-shadow:0 12px 28px rgba(18,48,92,.1);scale:.93;opacity:.65;transition:scale .35s,opacity .35s}
+.item.on{scale:1;opacity:1}
+.editing .item{scale:1;opacity:1}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.item p{font-size:16px;font-weight:700;color:var(--navy);padding:10px 2px 4px;line-height:1.5}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:8px}
+.dots button{width:9px;height:9px;border-radius:9px;border:0;background:var(--sky);cursor:pointer;transition:width .3s}
+.dots button.on{width:26px;background:var(--blue)}
+.pause{display:block;margin:4px auto 0;border:1px solid var(--sky);background:#fff;color:var(--navy);border-radius:999px;padding:5px 16px;font:600 13px var(--f),sans-serif;cursor:pointer}
+.tt{margin-top:28px;background:var(--navy);border-radius:28px;padding:24px 18px;text-align:center}
+.tt h3,.tt p{color:#fff}
+.tt .links{justify-content:center;margin-top:12px}
+.clips{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;justify-content:safe center}
+.clip{flex:0 0 min(62vw,220px);scroll-snap-align:center;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#0a1c38;border:1.5px solid var(--sky)}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip label{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:14px;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.clip label input{position:absolute;width:1px;height:1px;opacity:0}
+.clip:not(.has){display:none}
+.owner .clip{display:block}
+.owner .clip:not(.has) label{display:grid}
+.editing .clip.has label{display:grid;inset:auto 8px 8px;background:rgba(18,48,92,.85);border-radius:999px;padding:6px}
+.snd{position:absolute;right:8px;top:8px;border:0;border-radius:999px;padding:4px 12px;background:rgba(10,28,56,.75);color:#fff;font:700 13px var(--f),sans-serif;cursor:pointer}
+.clip:not(.has) .snd{display:none}
+#brand .card{position:relative;background:#fff}
+.corner{position:absolute;right:-6px;top:-20px;width:48px;animation:sway 3s ease-in-out infinite}
+.sway{position:absolute;right:0;bottom:10px;width:130px;animation:sway 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes slide{to{transform:translateX(-50%)}}
+h2{font-size:clamp(30px,6vw,44px);font-weight:700}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:2px 12px;margin-bottom:10px}
+#home .tag{background:var(--pale);color:var(--blue);border:1px solid var(--sky);border-radius:999px;padding:6px 16px;letter-spacing:.14em}
+h1{background:linear-gradient(100deg,var(--navy) 30%,#2f8fe0);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(28px,8.4vw,60px);line-height:1.25}
+body{overflow-x:clip}
+.hero{position:relative;border-bottom:0;padding-bottom:32px}
+.face{padding:6px}
+.chip{position:absolute;z-index:1;background:#fff;color:var(--navy);border:1.5px solid var(--sky);border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;box-shadow:0 8px 18px rgba(18,48,92,.16);animation:float 4s ease-in-out infinite}
+.c1{left:-44px;top:26px}.c2{right:-42px;top:44%;animation-delay:-1.3s}.c3{left:-32px;bottom:22px;animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-9px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{border-radius:22px;padding:18px;background:var(--pale);border:1px solid #d5e6f8}
+.stat:nth-child(1),.stat:nth-child(4){background:var(--navy);color:#fff;border-color:var(--navy)}
+.stat .num{font-size:40px;font-weight:700;line-height:1.2;color:var(--blue)}
+.stat:nth-child(1) .num,.stat:nth-child(4) .num{color:var(--sky)}
+.stat p{font-size:14px;line-height:1.5}
+#brand .stat .num{font-size:clamp(26px,7.4vw,40px)}#brand .bh{margin:8px 0 12px}.bnote{margin-top:12px;font-size:14px}
+.ribbon{margin:36px calc(50% - 50vw) 0;overflow:hidden;background:var(--blue);color:#fff;padding:12px 0;transform:rotate(-1.5deg)}
+.roll{display:flex;width:max-content;animation:slide 30s linear infinite}
+.roll span{padding:0 16px;font-weight:700;white-space:nowrap}
+.roll span::after{content:"✦";margin-left:32px;color:var(--sky)}
+#about .card{background:#fff;border:1px solid #d5e6f8;border-radius:24px;box-shadow:0 10px 30px rgba(18,48,92,.07)}
+#about .card h3{margin-bottom:12px}
+#about .card ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+#about .card li{background:var(--pale);border:1px solid #d5e6f8;border-radius:999px;padding:4px 14px;font-size:15px;color:var(--navy)}
+#about .card p{margin-top:10px}
+#research,#projects{position:relative;isolation:isolate;border:0;padding-bottom:64px}
+#research::before,#projects::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}
+#research::before{background:radial-gradient(rgba(156,203,242,.18) 1.5px,transparent 2px) 0 0/24px 24px,var(--navy)}
+#projects::before{background:var(--pale)}
+#research>h2{color:#fff}#research>.tag{background:var(--sky);color:var(--navy)}
+#research .add button,#research .newpic{background:#fff}
+#research .extra p{color:#fff}
+.vars{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.vars span{border:1.5px dashed var(--blue);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;color:var(--navy)}
+.post .top{transition:scale .4s}.post:hover .top{scale:1.04}
+.post .ph{overflow:hidden}
+.post .top.promo,.post:hover .top.promo{aspect-ratio:auto;height:auto;object-fit:contain;background:#fff;scale:1;padding:8px 8px 0}
+.pop{opacity:0;translate:0 28px;transition:opacity .6s,translate .6s}.pop.in{opacity:1;translate:none}
+.editing .pop{opacity:1;translate:none}
+#exp .posts{grid-template-columns:1fr;max-width:640px;position:relative;padding-left:26px}
+#exp .posts::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--sky)}
+#exp .post{position:relative;overflow:visible}
+#exp .post>.ph .top,#exp .post>.temp .top,#exp .post>figure .top{border-radius:23px 23px 0 0}
+#exp .post::before{content:"";position:absolute;left:-26px;top:28px;width:17px;height:17px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+#exp .post:hover .top{scale:1}
+#copy{margin-top:16px;font:700 15px var(--f),sans-serif;border:0;border-radius:999px;background:#fff;color:var(--navy);padding:11px 24px;cursor:pointer}
+#zoom{position:fixed;inset:0;z-index:20;background:rgba(10,28,56,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px}
+#zoom[hidden]{display:none}
+#zoom img{max-width:100%;max-height:80vh;border-radius:12px}
+#zoom button{font:700 15px var(--f),sans-serif;border:0;border-radius:999px;padding:10px 26px;background:#fff;color:var(--navy);cursor:pointer}
+footer{background:var(--navy);color:#fff;padding:56px 20px;text-align:center}footer h2,footer p{color:#fff}footer h2::after{margin:10px auto}
+</style>
+<div id="prog"></div>
+<header class="cap"><a class="logo" href="#home">BR</a><a class="who" href="#home">Bunyapa R.<small>Portfolio</small></a><span class="sp"></span><a class="mail" href="mailto:bunyapa.r@kkumail.com" target="_blank">ส่งอีเมล</a><button id="mb" aria-label="เมนู" aria-expanded="false">=</button>
+<nav id="menu" hidden=""><a href="#about">ประวัติส่วนตัว</a><a href="#brand">ธุรกิจของฉัน</a><a href="#compete">การแข่งขัน</a><a href="#research">งานวิจัย</a><a href="#projects">โครงการ</a><a href="#exp">ประสบการณ์</a><a href="#contact">ติดต่อ</a></nav></header>
+
+<main class="wrap">
+<section id="home" class="hero">
+<div>
+<p class="tag" data-k="home-t0">PORTFOLIO สำหรับสมัครฝึกงาน</p>
+<h1 data-k="home-t1">Bunyapa Rattanathavornkiti</h1>
+<h3 data-k="home-t2">การตลาด การวิจัย และการพัฒนาธุรกิจ</h3>
+<p class="lead" data-k="home-t3">หลักสูตรผู้ประกอบการดิจิทัล มหาวิทยาลัยขอนแก่น ชั้นปีที่ 2 เกรดเฉลี่ย 3.41</p>
+<div class="links"><a href="#works">ดูผลงาน</a><a href="#contact">ติดต่อ</a></div>
+</div>
+<div class="face" tabindex="0"><img src="img/formal.jpg" alt="รูปถ่ายหน้าตรงของ Bunyapa" data-img="home-i0"></div>
+</section>
+
+<div class="ribbon" data-noedit aria-hidden="true"><div class="roll"><span>Excel</span><span>Google Sheets</span><span>Looker Studio</span><span>PowerPoint</span><span>Word</span><span>Canva</span><span>Procreate</span><span>CapCut</span><span>Illustrator</span><span>Photoshop</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>SWOT</span><span>PESTEL</span><span>BMC</span><span>Excel</span><span>Google Sheets</span><span>Looker Studio</span><span>PowerPoint</span><span>Word</span><span>Canva</span><span>Procreate</span><span>CapCut</span><span>Illustrator</span><span>Photoshop</span><span>ChatGPT</span><span>Claude</span><span>Gemini</span><span>SWOT</span><span>PESTEL</span><span>BMC</span></div></div>
+<div id="works" data-noedit><h2>ดูผลงาน</h2><p>เลือกหมวดที่สนใจ</p><div class="wg">
+<a href="#brand"><img src="img/k_sky.jpg" alt="" loading="lazy"><span><i>02</i><b>KAYMILK.TX</b><em>แบรนด์ของฉัน</em></span></a>
+<a href="#compete"><img src="media/3c07f7d893b7.jpg" alt="" loading="lazy"><span><i>03</i><b>การแข่งขัน</b><em>Hackathon · Retail</em></span></a>
+<a href="#research"><img src="img/rpt-01.jpg" alt="" loading="lazy"><span><i>04</i><b>งานวิจัย</b><em>AI กับ Gen Z</em></span></a>
+<a href="#projects"><img src="media/3b06ff1263e1.jpg" alt="" loading="lazy"><span><i>05</i><b>โปรเจกต์</b><em>Academic Projects</em></span></a>
+<a href="#exp"><img src="img/camp.jpg" alt="" loading="lazy"><span><i>06</i><b>กิจกรรม</b><em>University Activities</em></span></a>
+</div></div>
+
+<section id="about" class="rv">
+<p class="tag" data-k="about-t0">01</p><h2 data-k="about-t1">เกี่ยวกับฉัน</h2>
+<p class="lead" data-k="about-t2">มีประสบการณ์พัฒนาแบรนด์สินค้าออนไลน์ของตนเอง ตั้งแต่ออกแบบผลิตภัณฑ์ สร้างแบรนด์ จนถึงจำหน่ายผ่านแพลตฟอร์มออนไลน์ และฝึกวิเคราะห์ตลาด พัฒนาแนวคิดธุรกิจผ่านโครงการในมหาวิทยาลัย สนใจด้านการตลาด การพัฒนาธุรกิจ และการวางแผน</p>
+<div class="grid">
+<div class="card"><h3 data-k="about-t3">ความรู้ความสามารถ</h3><ul><li data-k="about-t4">การวิจัยและวิเคราะห์ตลาด</li><li data-k="about-t5">การวางตำแหน่งแบรนด์และแผนการตลาด</li><li data-k="about-t6">การสร้างสรรค์เนื้อหา</li><li data-k="about-t7">แบบจำลองธุรกิจ (BMC)</li><li data-k="about-t8">การพัฒนาผลิตภัณฑ์</li><li data-k="about-t9">วิจัยเชิงปริมาณและวิเคราะห์ข้อมูล</li></ul></div>
+<div class="card"><h3 data-k="about-t10">โปรแกรมและเครื่องมือ</h3><p data-k="about-t11">ปานกลาง: Word, PowerPoint, Excel, Google Sheets, Canva, Procreate, CapCut</p><p data-k="about-t12">พื้นฐาน: Looker Studio, Illustrator, Photoshop</p><p data-k="about-t13">AI: ChatGPT, Claude, Gemini</p></div>
+<div class="card"><h3 data-k="about-t14">การทำงาน</h3><ul><li data-k="about-t15">การสื่อสารและทำงานเป็นทีม</li><li data-k="about-t16">การแก้ไขปัญหา</li><li data-k="about-t17">ความคิดสร้างสรรค์</li><li data-k="about-t18">การปรับตัว</li><li data-k="about-t19">การบริหารเวลา</li></ul><p data-k="about-t20">ภาษาอังกฤษ: ฟัง พูด อ่าน เขียน ระดับพื้นฐาน</p></div>
+</div>
+</section>
+
+<section id="brand" class="rv">
+<p class="tag" data-k="brand-t0">02 ธุรกิจของตัวเอง · ตั้งแต่ปี 2024</p>
+<div class="bhead"><h2 data-k="brand-t1">KAYMILK.TX</h2><img data-deco="" class="st bob" src="img/st_mascot.png" alt=""></div>
+<p class="lead" data-k="brand-t2">KAYMILK.TX คือแบรนด์สติกเกอร์และของกระจุกกระจิกที่ฉันสร้างขึ้นตั้งแต่ปี 2024 จากความชอบวาดรูป โดยนำลายเส้นของตัวเองมาพัฒนาเป็นสินค้าน่ารักที่ใช้ได้จริงในชีวิตประจำวัน ทั้งสติกเกอร์ พวงกุญแจ และกระเป๋าใบจิ๋ว<br><br>ฉันลงมือทำเองตั้งแต่คิดลาย ออกแบบสินค้า สร้างแบรนด์ ไปจนถึงขายผ่านช่องทางออนไลน์</p><h3 class="bh" data-k="brand-t13">ตัวเลขหลังบ้านของร้าน ปี 2026</h3><div class="stats"><div class="stat"><p class="num" data-k="bstat-n0">฿4,693</p><p data-k="bstat-l0">ยอดขายบน Shopee</p></div><div class="stat"><p class="num" data-k="bstat-n1">118</p><p data-k="bstat-l1">ชิ้นที่ขายแล้วบน Shopee · คะแนนร้าน 5.0</p></div><div class="stat"><p class="num" data-k="bstat-n2">220,677</p><p data-k="bstat-l2">ยอดดูบน Instagram ใน 90 วัน</p></div><div class="stat"><p class="num" data-k="bstat-n3">+311</p><p data-k="bstat-l3">ผู้ติดตามใหม่ใน 90 วัน (+28%)</p></div></div><p class="bnote" data-k="brand-t14">เริ่มขายผ่านแชตในปี 2024 และเปิดร้านบน Shopee ในปี 2026 โดยโปรโมตผ่าน Instagram เดือนพฤศจิกายนทำยอดขายบน Shopee ได้สูงสุดของปี<br>ข้อมูล Instagram: 2 ต.ค.–30 ธ.ค. 2026</p>
+<div class="shop">
+<figure class="item"><img src="img/pvc.jpg" alt="สติกเกอร์ PVC ชุด Tiny Trinkets" data-img="brand-i0"><figcaption><p data-k="brand-t3">สติกเกอร์ PVC ชุด Tiny Trinkets</p></figcaption></figure>
+<figure class="item"><img src="img/chain.jpg" alt="พวงกุญแจ CD และเทป" data-img="brand-i1"><figcaption><p data-k="brand-t4">พวงกุญแจ CD และเทป</p></figcaption></figure>
+<figure class="item"><img src="img/k_key.jpg" alt="สติกเกอร์ติดคีย์บอร์ด" data-img="brand-i2"><figcaption><p data-k="brand-t5">สติกเกอร์ติดคีย์บอร์ด</p></figcaption></figure>
+<figure class="item"><img src="img/home.jpg" alt="สติกเกอร์ไดคัต ชุด Home" data-img="brand-i3"><figcaption><p data-k="brand-t6">สติกเกอร์ไดคัต ชุด Home</p></figcaption></figure>
+<figure class="item"><img src="img/k_sky.jpg" alt="สติกเกอร์แสตมป์ท้องฟ้า" data-img="brand-i4"><figcaption><p data-k="brand-t7">สติกเกอร์แสตมป์ท้องฟ้า</p></figcaption></figure>
+<figure class="item"><img src="img/k_pouch.jpg" alt="กระเป๋าจิ๋วลูกชิ้นนารูโตะ" data-img="brand-i5"><figcaption><p data-k="brand-t8">กระเป๋าจิ๋วลูกชิ้นนารูโตะ</p></figcaption></figure>
+</div>
+<div class="dots" data-noedit></div>
+<button class="pause" type="button">หยุดเลื่อนอัตโนมัติ</button>
+<div class="tt"><h3 data-k="tt-t0">TikTok @kaymilk.x</h3><p data-k="tt-t1">คลิปจากร้าน KAYMILK.TX</p><div class="clips" data-noedit><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid0"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 1<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid1"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 2<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid2"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 3<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div></div><p class="links"><a href="https://www.tiktok.com/@kaymilk.x" target="_blank" rel="noopener">ดูช่อง TikTok</a></p></div>
+<div class="grid" style="margin-top:22px">
+<div class="card"><img data-deco="" class="st corner" src="img/st_cherry.png" alt=""><h3 data-k="brand-t9">วิเคราะห์ธุรกิจ</h3><div class="plan"><div><h4 data-k="brand-t15">จุดขาย</h4><p data-k="brand-t10">ลายและคาแรกเตอร์ของตัวเอง</p></div><div><h4 data-k="brand-t16">กลุ่มเป้าหมาย</h4><p data-k="brand-t17">คนที่ชอบของน่ารักและชอบตกแต่งของใช้</p></div><div><h4 data-k="brand-t18">ช่องทาง</h4><p data-k="brand-t19">โปรโมทผ่าน Instagram และ TikTok ปิดการขายผ่าน Shopee</p></div><div><h4 data-k="brand-t20">โจทย์ของร้าน</h4><p data-k="brand-t21">คอนเทนต์มีคนเห็นแล้ว ขั้นต่อไปคือเปลี่ยนคนดูให้เป็นคนซื้อ</p></div></div></div>
+<div class="card"><img data-deco="" class="st corner" src="img/st_star.png" alt=""><h3 data-k="brand-t11">แผนแคมเปญปี 2027</h3><div class="plan"><div><h4 data-k="brand-t22">1 · สร้างการรับรู้</h4><p data-k="brand-t12">คลิปสั้นเปิดตัวลายใหม่
+วัดผล: ยอดดู ผู้ติดตามใหม่</p></div><div><h4 data-k="brand-t23">2 · สร้างความสนใจ</h4><p data-k="brand-t24">รีวิวการใช้จริง และโหวตลายที่อยากได้
+วัดผล: การบันทึก การแชร์ คอมเมนต์</p></div><div><h4 data-k="brand-t25">3 · กระตุ้นการซื้อ</h4><p data-k="brand-t26">เซ็ตจับคู่สินค้า และโค้ดส่วนลดช่วงเปิดตัว
+วัดผล: ยอดสั่งซื้อ ยอดต่อคำสั่งซื้อ</p></div><div><h4 data-k="brand-t27">4 · ดึงให้ซื้อซ้ำ</h4><p data-k="brand-t28">แถมสติกเกอร์พิเศษ และแจ้งลายใหม่ให้ลูกค้าเก่า
+วัดผล: สัดส่วนลูกค้าซื้อซ้ำ</p></div></div></div>
+</div>
+<p class="links"><a href="https://www.instagram.com/kaymilk.tx/" target="_blank" rel="noopener">Instagram</a><a href="https://shopee.co.th/kaymilk.tx" target="_blank" rel="noopener">Shopee</a></p>
+<img data-deco="" class="st sway" src="img/st_love.png" alt="">
+</section>
+
+<section id="compete" class="rv">
+<p class="tag" data-k="compete-t0">03</p><h2 data-k="compete-t1">การแข่งขันด้านธุรกิจ</h2>
+<p class="lead" data-k="compete-t2">ประสบการณ์คิดและนำเสนอแนวทางธุรกิจจากปัญหาของกลุ่มเป้าหมาย</p>
+<div class="posts">
+<article class="post"><figure><img class="top promo" src="img/mitrmart.jpg" alt="โปรโมชันสมูทตี้คู่กระบอกน้ำเก็บความเย็น" data-img="compete-i2"></figure><figure class="temp"><img class="top" src="img/billboard.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="compete-i0"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="compete-t3">MITRMART New Gen Challenge</p><h3 data-k="compete-t4">Double Refreshing</h3><p class="cat" data-k="compete-t5">การแข่งขัน · Makro</p><p data-k="compete-t6">วิเคราะห์ตลาดด้วย SWOT และ PESTEL พัฒนาแคมเปญจับคู่สมูทตี้ผลไม้แช่แข็งกับแก้วเก็บความเย็น และออกแบบ Store Layout สำหรับ Gen Z</p></div></article>
+<article class="post"><figure class="temp"><img class="top" src="img/herbal_use.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="compete-i1"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="compete-t7">KKBS Next Gen Hackathon 101</p><h3 data-k="compete-t8">Ready Range · เช็กเงินพร้อมลงทุน</h3><p class="cat" data-k="compete-t9">แข่งขันออกแบบนวัตกรรมการเงิน · สนับสนุนโดยธนาคารกรุงไทย</p><p data-k="compete-t10">โจทย์: ทำอย่างไรให้คนไทยเริ่มลงทุนครั้งแรก และลงทุนต่อเนื่องผ่านแอปเป๋าตัง<br><br>ทีมเสนอ Ready Range ฟีเจอร์ที่ช่วยคนเพิ่งเริ่มทำงาน (First Jobbers) ดูว่ามีเงินส่วนไหนนำไปลงทุนได้โดยไม่กระทบค่าใช้จ่ายจำเป็น ประเมินจากรายรับ รายจ่าย หนี้สิน และเงินสำรอง</p><p class="links"><a href="https://readyrance.netlify.app/" target="_blank" rel="noopener">ดูผลงาน Ready Range</a></p></div></article>
+</div>
+</section>
+
+<section id="research" class="rv">
+<p class="tag" data-k="research-t0">04 งานวิจัย</p><h2 data-k="research-t1">งานวิจัย</h2>
+<div class="posts">
+<article class="post"><figure class="temp"><img class="top" src="img/insight.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="research-i0"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="research-t2">กลุ่มตัวอย่าง 400 คน</p><h3 data-k="research-t3">คำแนะนำจาก AI กับการตั้งใจซื้อของ Gen Z</h3><p class="cat" data-k="research-t4">วิจัยการตลาด</p><p data-k="research-t5">ศึกษาอิทธิพลของคำแนะนำจาก AI ความไว้วางใจ และความสามารถในการใช้ AI ต่อความตั้งใจซื้อครีมกันแดด เก็บข้อมูลด้วยแบบสอบถามออนไลน์ วิเคราะห์ด้วย Regression Analysis และ PROCESS Macro พร้อมสรุปและอภิปรายผล</p><div class="vars" data-noedit><span>คำแนะนำจาก AI</span><span>ความไว้วางใจ</span><span>ความสามารถในการใช้ AI</span><span>ความตั้งใจซื้อ</span></div></div></article>
+</div>
+<div class="report" data-u="p-report" data-noedit><details><summary>📄 อ่านรายงาน (12 หน้า)</summary><div class="pages" tabindex="0"><img data-deco src="img/rpt-01.jpg" alt="รายงานวิจัย หน้า 1" loading="lazy"><img data-deco src="img/rpt-02.jpg" alt="รายงานวิจัย หน้า 2" loading="lazy"><img data-deco src="img/rpt-03.jpg" alt="รายงานวิจัย หน้า 3" loading="lazy"><img data-deco src="img/rpt-04.jpg" alt="รายงานวิจัย หน้า 4" loading="lazy"><img data-deco src="img/rpt-05.jpg" alt="รายงานวิจัย หน้า 5" loading="lazy"><img data-deco src="img/rpt-06.jpg" alt="รายงานวิจัย หน้า 6" loading="lazy"><img data-deco src="img/rpt-07.jpg" alt="รายงานวิจัย หน้า 7" loading="lazy"><img data-deco src="img/rpt-08.jpg" alt="รายงานวิจัย หน้า 8" loading="lazy"><img data-deco src="img/rpt-09.jpg" alt="รายงานวิจัย หน้า 9" loading="lazy"><img data-deco src="img/rpt-10.jpg" alt="รายงานวิจัย หน้า 10" loading="lazy"><img data-deco src="img/rpt-11.jpg" alt="รายงานวิจัย หน้า 11" loading="lazy"><img data-deco src="img/rpt-12.jpg" alt="รายงานวิจัย หน้า 12" loading="lazy"></div></details></div>
+</section>
+
+<section id="projects" class="rv">
+<p class="tag" data-k="projects-t0">05</p><h2 data-k="projects-t1">โครงการทางวิชาการ</h2>
+<div class="posts">
+<article class="post"><img class="top" src="img/green.jpg" alt="ปกงาน GreenWrap" data-img="projects-i0"><div class="body"><p class="pill" data-k="projects-t2">งานกลุ่ม 4 คน</p><h3 data-k="projects-t3">GreenWrap</h3><p class="cat" data-k="projects-t4">โครงการ · บรรจุภัณฑ์</p><p data-k="projects-t5">GreenWrap เป็นแนวคิดซองพัสดุจากพลาสติกรีไซเคิล ที่ออกแบบให้ร้านค้าและลูกค้านำกลับมาใช้ส่งซ้ำได้ เพื่อช่วยลดขยะจากซองพลาสติกแบบใช้ครั้งเดียว<br><br>ก่อนออกแบบ ทีมได้ศึกษาตลาด เปรียบเทียบผลิตภัณฑ์ของคู่แข่ง และสัมภาษณ์ร้านค้า พบว่าซองที่ใช้ซ้ำต้องใช้งานง่าย แข็งแรง และมีต้นทุนที่ร้านค้ารับได้<br><br>จึงออกแบบให้มีแถบกาว 2 ชั้นสำหรับส่งไปและส่งกลับ มีรอยปรุให้ฉีกเปิดได้โดยซองไม่เสียหาย และใช้ซองหนาเพื่อปกป้องสินค้าระหว่างขนส่ง</p><div class="thumbs"><img src="img/insight.jpg" alt="สรุป Insight จากการศึกษาร้านค้า" data-img="projects-i1"><img src="img/green_pack.jpg" alt="จุดเด่นของซอง GreenWrap" data-img="projects-i2"></div></div></article>
+<article class="post"><img class="top" src="img/herbal.jpg" alt="ปกงาน Herbal Derma" data-img="projects-i3"><div class="body"><p class="pill" data-k="projects-t6">งานกลุ่ม</p><h3 data-k="projects-t7">Herbal Derma</h3><p class="cat" data-k="projects-t8">โครงการ · รีแบรนด์</p><p data-k="projects-t9">รีแบรนด์สเปรย์กัญชาแมวของคณะสัตวแพทยศาสตร์ มข. สำรวจผู้เลี้ยงสัตว์ 202 คน ออกแบบโลโก้ บรรจุภัณฑ์ และสื่อ ในแนวคิด Gentle Care with Natural Science</p><div class="thumbs"><img src="img/billboard.jpg" alt="ภาพจำลองป้ายโฆษณา" data-img="projects-i4"><img src="img/herbal_use.jpg" alt="ตัวอย่างการใช้งานแบรนด์บนสินค้า" data-img="projects-i5"></div></div></article>
+<article class="post"><figure class="temp"><img class="top" src="img/green_pack.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="projects-i6"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="projects-t10">งานพัฒนาแนวคิด</p><h3 data-k="projects-t11">BugXpert</h3><p class="cat" data-k="projects-t12">โครงการ · นวัตกรรมเกษตร</p><p data-k="projects-t13">ร่วมพัฒนาแนวคิดเครื่องดักแมลงหวี่ขาวในไร่มันสำปะหลัง ใช้แสง UV ร่วมกับพลังงานแสงอาทิตย์ เพื่อช่วยลดการใช้สารเคมีและภาระแรงงาน</p></div></article>
+</div>
+</section>
+
+<section id="exp" class="rv">
+<p class="tag" data-k="exp-t0">06</p><h2 data-k="exp-t1">ประสบการณ์และกิจกรรม</h2>
+<div class="posts">
+<article class="post"><figure class="temp"><img class="top" src="img/camp_lunch.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="exp-i0"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="exp-t2">มี.ค.–มิ.ย. 2025</p><h3 data-k="exp-t3">7-Eleven</h3><p class="cat" data-k="exp-t4">พนักงานผู้ช่วยฝึกหัด</p><ul><li data-k="exp-t5">บริการลูกค้าและแคชเชียร์</li><li data-k="exp-t6">รับสินค้า ตรวจสต็อก วางแผนสั่งและเติมสินค้า</li><li data-k="exp-t7">ประสานงานทีมและแก้ปัญหาเฉพาะหน้า</li></ul></div></article>
+<article class="post"><figure class="temp"><img class="top" src="img/poster.jpg" alt="รูปชั่วคราว รอเปลี่ยนเป็นรูปของงานนี้" data-img="exp-i1"><figcaption>รูปชั่วคราว · รอเปลี่ยน</figcaption></figure><div class="body"><p class="pill" data-k="exp-t8">กิจกรรมสาขา</p><h3 data-k="exp-t9">ทีมงานสาขา DE รุ่น 5</h3><p class="cat" data-k="exp-t10">ฝ่ายสถานที่และการจัดการกิจกรรม</p><ul><li data-k="exp-t11">ประสานเอกสารขอใช้สถานที่และอุปกรณ์</li><li data-k="exp-t12">ออกแบบผังพื้นที่</li><li data-k="exp-t13">ดูแลงานปฐมนิเทศ และ Open House</li></ul></div></article>
+<article class="post"><img class="top" src="img/camp.jpg" alt="สไลด์เปิดงาน KKBS Camp" data-img="exp-i2"><div class="body"><p class="pill" data-k="exp-t14">8–9 สิงหาคม 2026</p><h3 data-k="exp-t15">KKBS Camp 2026</h3><p class="cat" data-k="exp-t16">สตาฟและกราฟิกดีไซเนอร์</p><p data-k="exp-t17">ออกแบบสไลด์บนเวทีและภาพประชาสัมพันธ์ ธีม Anemoia</p><div class="thumbs"><img src="img/poster.jpg" alt="แบนเนอร์ทีมงาน KKBS Camp" data-img="exp-i3"><img src="img/camp_game.jpg" alt="สไลด์เกมในค่าย" data-img="exp-i4"></div></div></article>
+</div>
+</section>
+</main>
+
+<footer id="contact"><div class="end"><span class="ty" data-noedit>Thank you</span><h2 data-k="contact-t0">ติดต่อ</h2><p data-k="contact-t1">ยินดีรับโอกาสฝึกงานและพร้อมเรียนรู้จากการทำงานจริง</p><p data-k="contact-t2">bunyapa.r@kkumail.com
+096-078-1708</p><div class="act" data-noedit><a href="mailto:bunyapa.r@kkumail.com" target="_blank">ส่งอีเมล</a><a href="tel:0960781708">โทรหาฉัน</a><button id="copy" type="button">คัดลอกอีเมล</button></div></div><a class="up" href="#home" data-noedit>↑ กลับขึ้นด้านบน</a></footer>
+
+<style>
+#bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+#bar button,#bar select,.add button,.x{font:600 15px var(--f),sans-serif;border:1px solid var(--blue);background:#fff;color:var(--navy);border-radius:999px;padding:10px 16px;cursor:pointer}
+#bar #tg{background:var(--blue);color:#fff}
+#msg:empty{display:none}#msg{width:100%;text-align:center;font-size:14px;padding:6px 10px;box-shadow:0 2px 10px rgba(18,48,92,.2);background:#fff;border-radius:8px}
+.add{display:none;gap:8px;margin-top:20px;flex-wrap:wrap}
+.editing .add{display:flex}
+.editing [data-k]{outline:1px dashed var(--blue);outline-offset:3px}
+.ph{display:block;position:relative}
+.chg{display:none;position:absolute;inset:0;z-index:2;cursor:pointer;align-items:flex-start;justify-content:center;padding:8px;border:2px dashed var(--blue);border-radius:14px}
+.chg span{background:var(--navy);color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;text-align:center}
+.editing .chg{display:flex}
+.chg input,.newpic input{position:absolute;width:1px;height:1px;opacity:0}
+.newpic{font:600 15px var(--f),sans-serif;border:1px solid var(--blue);background:#fff;color:var(--navy);border-radius:999px;padding:10px 16px;cursor:pointer}
+.extra{margin-top:16px}.extra img{max-width:520px;width:100%;border-radius:14px}.x{display:none;margin-top:6px}.editing .x{display:inline-block}
+.editing .rv{opacity:1;transform:none}
+.off{display:none!important}
+.sel{outline:2px solid var(--blue)!important;outline-offset:3px}
+.tools{display:none;width:100%;gap:6px;justify-content:center;flex-wrap:wrap}
+.editing .tools{display:flex}
+#bar .tools button{padding:7px 12px;font-size:14px}
+#bar button:disabled{opacity:.4}
+body.editing{padding-bottom:230px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.gallery:empty{display:none}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.morepic{display:none;margin-top:14px;text-align:center}
+.editing .morepic{display:block}
+.pdel{display:none;position:absolute;right:6px;bottom:6px;z-index:3;border:0;border-radius:999px;background:#b3261e;color:#fff;font:700 13px var(--f),sans-serif;padding:5px 12px;cursor:pointer}
+.editing .pdel{display:block}
+.editing #bar{left:8px;right:8px;background:rgba(255,255,255,.96);border:1px solid #cfe2f6;border-radius:20px;padding:10px;box-shadow:0 8px 28px rgba(18,48,92,.22)}
+.thumbs .chg,.gallery .chg{padding:4px}
+.thumbs .chg span,.gallery .chg span{font-size:0;padding:2px 10px}
+.thumbs .chg span::after,.gallery .chg span::after{content:"เปลี่ยน";font-size:12px}
+.cbar{display:none;position:relative;z-index:4;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding:10px 10px 0}
+.editing .cbar{display:flex}
+.cbar button{border:1px solid var(--blue);border-radius:999px;background:#fff;color:var(--navy);font:700 14px var(--f),sans-serif;padding:8px 14px;cursor:pointer}
+.cbar .cdel{background:#b3261e;border-color:#b3261e;color:#fff}
+.editing .stat .cbar,.editing .item .cbar{padding:0 0 8px;justify-content:center;gap:4px}
+.editing .stat .cbar button,.editing .item .cbar button{padding:5px 9px;font-size:12px}
+.report{position:relative;margin-top:16px}
+#research>.report{max-width:640px;margin:18px auto 0}
+#research>.report summary{background:#fff;color:#1b2d5a;padding:13px 16px}
+#research>.report .pages{background:#fff}
+.report summary{list-style:none;cursor:pointer;text-align:center;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;padding:10px 16px}
+.report summary::-webkit-details-marker{display:none}
+.pages{max-height:70vh;overflow-y:auto;margin-top:12px;padding:8px;border-radius:14px;background:var(--pale);border:1px solid #d5e6f8}
+.pages img{width:100%;border-radius:6px;margin-bottom:8px;box-shadow:0 3px 10px rgba(18,48,92,.14);background:#fff;aspect-ratio:1000/1414}
+.report .pdel{position:static;margin-top:8px}
+</style>
+<div id="zoom" hidden=""><img data-deco="" alt=""><button type="button">ปิด</button></div>
+<div id="bar"><div class="tools"><button data-a="smaller">ก−</button><button data-a="bigger">ก+</button><button data-a="deltext">ลบข้อความ</button><button data-a="line">+ บรรทัด</button><button data-a="delcard">ลบการ์ด</button><button data-a="up">↑ เลื่อน</button><button data-a="down">↓ เลื่อน</button><button data-a="undo">กู้คืนที่ลบ</button></div><button id="tg">แก้ไขหน้าเว็บ</button><select id="font" aria-label="ฟอนต์" hidden=""><option>Sarabun</option><option>Noto Sans Thai</option><option>IBM Plex Sans Thai</option><option>Anuphan</option></select><div id="msg" role="status"></div></div>
+<script>
+const FILES={"d61e84cc9a513b7b34c274ec2c010e81": "media/d61e84cc9a51.jpg", "eed2629aa5f8818158e4967ada44d53f": "media/eed2629aa5f8.jpg", "a8c155f783dd1b78abb322b674fa438a": "media/a8c155f783dd.jpg", "0a9d01fd09c6b858ff0382e09b7811f5": "media/0a9d01fd09c6.jpg", "38903959f86246efa96d0097e216f93f": "media/38903959f862.jpg", "3b06ff1263e171ae45cb56dc6b0bb43a": "media/3b06ff1263e1.jpg", "53ffafe859788dbce76742f91f5f5794": "media/53ffafe85978.jpg", "8795b3c1169eef649e9e008a7e760d9d": "media/8795b3c1169e.jpg", "cb1a6469331772f3c427246d1477f32f": "media/cb1a64693317.jpg", "4216b81b9fe2e9158f4c7eff8805832f": "media/4216b81b9fe2.jpg", "b1977965483a361b3d3df7e25232bd4d": "media/b1977965483a.jpg", "c7e8851a99d869433578fd3367282a64": "media/c7e8851a99d8.jpg", "feedf46a467bc91d7336899064125ade": "media/feedf46a467b.jpg", "3c07f7d893b7dd6e4e9e5e3c830b5b96": "media/3c07f7d893b7.jpg", "514358d728d3bb93401e8ed19f663cfc": "media/514358d728d3.jpg", "2e9a87f82a4afbeb17517effe58faf8c": "media/2e9a87f82a4a.jpg", "66ec1dc03793bf0a189d80541b0dcaaf": "media/66ec1dc03793.jpg", "042f77cb5010456b31610d8b01806e90": "media/042f77cb5010.mp4", "a2076719ca7c1cabc42c8fd06dc82fe0": "media/a2076719ca7c.mp4", "5ed6a78ed72cafa23ed59094115548a6": "media/5ed6a78ed72c.mp4"},MEDIA=a=>FILES[a]||"";
+const SAVED={"edits": [{"id": "about-t1", "data": {"text": "Profile"}}, {"id": "about-t11", "data": {"text": "ปานกลาง: Word, PowerPoint, Excel, Google Sheets, Canva, Procreate, CapCut"}}, {"id": "about-t20", "data": {"text": ""}}, {"id": "about-t3", "data": {"text": "ทักษะการทำงาน"}}, {"id": "b-brand-t11", "data": {"off": 1798727688269}}, {"id": "b-brand-t8", "data": {"off": 1798725951725}}, {"id": "b-brand-t9", "data": {"off": 1798727687502}}, {"id": "b-exp-t2", "data": {"off": 1798721013839}}, {"id": "b-research-t2", "data": {"off": 1798723579971}}, {"id": "b-xmybkxvupsi0cb", "data": {"off": 1798723238800}}, {"id": "b-xmybll8zsh7ffb", "data": {"off": 1798723637062}}, {"id": "b-xmyblm42dys1nb", "data": {"off": 1798723642589}}, {"id": "b-xmyblo3w3jpb7b", "data": {"off": 1798723735829}}, {"id": "brand-i2", "data": {"asset": "514358d728d3bb93401e8ed19f663cfc"}}, {"id": "brand-i3", "data": {"asset": "2e9a87f82a4afbeb17517effe58faf8c"}}, {"id": "brand-i5", "data": {"asset": "66ec1dc03793bf0a189d80541b0dcaaf"}}, {"id": "brand-t13", "data": {"text": ""}}, {"id": "brand-t14", "data": {"text": ""}}, {"id": "brand-t2", "data": {"size": 0.7, "text": "KAYMILK.TX คือแบรนด์สติกเกอร์และของกระจุกกระจิกที่สร้างขึ้นตั้งแต่ปี 2024 จากความชอบวาดรูป โดยนำลายเส้นของตัวเองมาพัฒนาเป็นสินค้าน่ารักที่ใช้ได้จริงในชีวิตประจำวัน ทั้งสติกเกอร์ พวงกุญแจ และอื่นๆ ลงมือทำเองตั้งแต่คิดลาย ออกแบบสินค้า สร้างแบรนด์ ไปจนถึงขายผ่านช่องทางออนไลน์"}}, {"id": "brand-t3", "data": {"text": ""}}, {"id": "brand-t4", "data": {"text": ""}}, {"id": "brand-t5", "data": {"text": ""}}, {"id": "brand-t6", "data": {"text": ""}}, {"id": "brand-t7", "data": {"text": ""}}, {"id": "compete-i1", "data": {"asset": "3c07f7d893b7dd6e4e9e5e3c830b5b96"}}, {"id": "compete-t1", "data": {"text": "Competition Experience"}}, {"id": "compete-t10", "data": {"size": 0.9, "text": "โจทย์: ทำอย่างไรให้คนไทยเริ่มลงทุนครั้งแรก และลงทุนต่อเนื่องผ่านแอปเป๋าตัง ทีมเสนอ Ready Range ฟีเจอร์ที่ช่วยคนเพิ่งเริ่มทำงาน (First Jobbers) ดูว่ามีเงินส่วนไหนนำไปลงทุนได้โดยไม่กระทบค่าใช้จ่ายจำเป็น ประเมินจากรายรับ รายจ่าย หนี้สิน และเงินสำรอง"}}, {"id": "compete-t2", "data": {"size": 0.6, "text": "นำเสนอแนวคิดผลิตภัณฑ์และแนวทางแก้ไขปัญหาที่ตอบสนองความต้องการของกลุ่มเป้าหมาย"}}, {"id": "compete-t5", "data": {"text": "การแข่งขันแผนธุรกิจค้าปลีก จัดโดย Makro"}}, {"id": "compete-t6", "data": {"text": "ร่วมพัฒนาแผนธุรกิจปรับภาพลักษณ์ร้านโชห่วยให้ทันสมัย พร้อมแคมเปญ \"Double Refreshing!\" จับคู่สมูทตี้ผลไม้แช่แข็งกับแก้วเก็บความเย็น เพื่อดึงดูดลูกค้า Gen Z และส่งเสริมการใช้สินค้ารักษ์โลก วิเคราะห์ตลาดและกลุ่มเป้าหมายด้วย SWOT, PESTEL และ Target Market Analysis วางกลยุทธ์การตลาด ออกแบบ Store Layout และโปรโมชัน"}}, {"id": "compete-t8", "data": {"size": 0.9, "text": "Ready Range เช็กเงินพร้อมลงทุน"}}, {"id": "compete-t9", "data": {"size": 0.9, "text": "แข่งขันออกแบบนวัตกรรมการเงินสนับสนุนโดยธนาคารกรุงไทย"}}, {"id": "contact-t0", "data": {"text": "Contact"}}, {"id": "contact-t1", "data": {"size": 0.7}}, {"id": "exp-i1", "data": {"asset": "a5da284fbaadfc554198f3667d40ef79"}}, {"id": "exp-t1", "data": {"text": "University Activities"}}, {"id": "exp-t11", "data": {"size": 0.9}}, {"id": "exp-t12", "data": {"size": 0.9, "text": "ออกแบบผังพื้นที่ จัดเตรียมสถานที่"}}, {"id": "exp-t13", "data": {"size": 0.9, "text": "ดูแลความพร้อมในการจัดกิจกรรม"}}, {"id": "exp-t15", "data": {"text": "KKBS CAMP 2026"}}, {"id": "exp-t16", "data": {"text": "Event Staff & Graphic Designer"}}, {"id": "exp-t17", "data": {"size": 0.8, "text": "รับผิดชอบการคิดและออกแบบแนวคิดหลักของกิจกรรม กำหนดรูปแบบและบรรยากาศของงาน ออกแบบโปสเตอร์และสื่อประชาสัมพันธ์ รวมถึงดูแลรูปแบบงานกราฟิกให้มีความสวยงามและสอดคล้องกันตลอดทั้งกิจกรรม"}}, {"id": "home-i0", "data": {"asset": "d61e84cc9a513b7b34c274ec2c010e81"}}, {"id": "home-t0", "data": {"text": "PORTFOLIO"}}, {"id": "home-t2", "data": {"text": ""}}, {"id": "home-t3", "data": {"text": "หลักสูตรผู้ประกอบการดิจิทัล\nมหาวิทยาลัยขอนแก่น\nชั้นปีที่ 2"}}, {"id": "o-compete-posts", "data": {"ids": ["b-compete-t7", "b-compete-t3"]}}, {"id": "o-projects-posts", "data": {"ids": ["b-xmybkxvupsi0cb", "b-projects-t10", "b-projects-t6", "b-projects-t2"]}}, {"id": "p-compete-i0", "data": {"off": 1798724946042}}, {"id": "p-exp-i0", "data": {"off": 1798720702686}}, {"id": "p-exp-i1", "data": {"off": 1798720580758}}, {"id": "p-xmybki3k46q88", "data": {"off": 0}}, {"id": "p-xmybki586afgq", "data": {"off": 0}}, {"id": "p-xmybki82n4var", "data": {"off": 0}}, {"id": "p-xmybl8abvkhfe", "data": {"off": 1798723010019}}, {"id": "p-xmybmikxgma6t", "data": {"off": 1798725180586}}, {"id": "p-xmybmis49v83b", "data": {"off": 1798725182965}}, {"id": "p-xmybmmggx6zun", "data": {"off": 1798725355234}}, {"id": "p-xmybmmypm0bqu", "data": {"off": 1798725364792}}, {"id": "projects-i3", "data": {"asset": "b1977965483a361b3d3df7e25232bd4d"}}, {"id": "projects-i4", "data": {"asset": "c7e8851a99d869433578fd3367282a64"}}, {"id": "projects-i5", "data": {"asset": "feedf46a467bc91d7336899064125ade"}}, {"id": "projects-i6", "data": {"asset": "3b06ff1263e171ae45cb56dc6b0bb43a"}}, {"id": "projects-t1", "data": {"text": "Academic Projects"}}, {"id": "projects-t10", "data": {"text": "Project"}}, {"id": "projects-t12", "data": {"text": "พัฒนาแนวคิดนวัตกรรมช่วยเหลือเกษตรกร"}}, {"id": "projects-t13", "data": {"size": 0.8, "text": "ร่วมพัฒนาแนวคิดนวัตกรรมทางการเกษตรเพื่อแก้ไขปัญหาให้เกษตรกร ผ่านการศึกษาปัญหาและความต้องการของชุมชน วิเคราะห์แนวทางการพัฒนาผลิตภัณฑ์ รวมถึงประเมินต้นทุนและความคุ้มค่าทางธุรกิจ เพื่อสร้างทางเลือกในการลดค่าใช้จ่ายด้านสารเคมีและแรงงานในการทำเกษตร"}}, {"id": "projects-t2", "data": {"text": "Project"}}, {"id": "projects-t4", "data": {"text": "บรรจุภัณฑ์รีไซเคิล 100% ที่ใช้ส่งไป-กลับได้"}}, {"id": "projects-t6", "data": {"text": "Project"}}, {"id": "projects-t8", "data": {"text": "Brand Rebranding — การปรับภาพลักษณ์แบรนด์ใหม่"}}, {"id": "projects-t9", "data": {"size": 0.8, "text": "ร่วมพัฒนาแนวคิดรีแบรนด์ผลิตภัณฑ์สเปรย์สมุนไพรสำหรับสัตว์เลี้ยง โดยสำรวจผู้บริโภค 202 คน เเละ วิเคราะห์ข้อมูลผู้บริโภค พร้อมจัดทำแผนธุรกิจด้วย Business Model Canvas, SWOT Analysis และ Five Forces Model ร่วมพัฒนาแบรนด์ ทั้งโลโก้ บรรจุภัณฑ์ และสื่อประชาสัมพันธ์ ภายใต้แนวคิด Gentle Care with Natural Science"}}, {"id": "research-t0", "data": {"text": "04 RESEARCH"}}, {"id": "research-t1", "data": {"size": 0.6, "text": "การศึกษาปัจจัยที่ส่งผลต่อความตั้งใจซื้อครีมกันแดดตามคำแนะนำของ AI ในกลุ่มผู้บริโภค Gen Z"}}, {"id": "tag-n0", "data": {"text": ""}}, {"id": "tag-n1", "data": {"text": ""}}, {"id": "tag-n2", "data": {"text": ""}}, {"id": "tt-t1", "data": {"text": ""}}, {"id": "vid0", "data": {"asset": "042f77cb5010456b31610d8b01806e90"}}, {"id": "vid1", "data": {"asset": "a2076719ca7c1cabc42c8fd06dc82fe0"}}, {"id": "vid2", "data": {"asset": "5ed6a78ed72cafa23ed59094115548a6"}}, {"id": "xmybkxvupsi0ca", "data": {"text": "Research Project"}}, {"id": "xmybkxvupsi0cb", "data": {"size": 0.7, "text": "AI Recommendation & Purchase Intention"}}, {"id": "xmybkxvupsi0cc", "data": {"text": "ปัจจัยที่ส่งผลต่อความตั้งใจซื้อครีมกันแดดตามคำแนะนำของ AI ในกลุ่มผู้บริโภค Gen Z"}}, {"id": "xmybkxvupsi0cd", "data": {"size": 0.8, "text": "ร่วมวางแผนและดำเนินงานวิจัยตั้งแต่การกำหนดประเด็นศึกษา การออกแบบแบบสอบถาม การเก็บรวบรวมข้อมูลจากกลุ่มตัวอย่าง 400 คน ไปจนถึงการจัดทำและวิเคราะห์ข้อมูลทางสถิติ เพื่อศึกษาพฤติกรรมการใช้ AI ประกอบการค้นหาข้อมูลสินค้าและการตัดสินใจซื้อของผู้บริโภค รวมถึงนำผลการศึกษามาสรุปและจัดทำรายงานวิจัย\n\nเครื่องมือ: Google Forms, Regression Analysis, PROCESS Macro"}}, {"id": "xmybll8zsh7ffb", "data": {"text": ""}}, {"id": "xmyblm5m60ihib", "data": {"text": ""}}, {"id": "xmyblm5m60ihic", "data": {"text": ""}}, {"id": "xmyblm5m60ihid", "data": {"text": "ร่วมวางแผนและดำเนินงานวิจัยตั้งแต่การกำหนดประเด็นศึกษา การออกแบบแบบสอบถาม การเก็บรวบรวมข้อมูลจากกลุ่มตัวอย่าง 400 คน ไปจนถึงการจัดทำและวิเคราะห์ข้อมูลทางสถิติ เพื่อศึกษาพฤติกรรมการใช้ AI ประกอบการค้นหาข้อมูลสินค้าและการตัดสินใจซื้อของผู้บริโภค รวมถึงนำผลการศึกษามาสรุปและจัดทำรายงานวิจัย\n\nเครื่องมือ: Google Forms, Regression Analysis, PROCESS Macro"}}], "extra": [{"id": "mybjmpexqb6u", "data": {"asset": "eed2629aa5f8818158e4967ada44d53f", "card": "b-exp-t14", "t": 1798720309545, "type": "img"}}, {"id": "mybjmug5x5c1", "data": {"asset": "a8c155f783dd1b78abb322b674fa438a", "card": "b-exp-t14", "t": 1798720316069, "type": "img"}}, {"id": "mybjnwwagfg7", "data": {"asset": "0a9d01fd09c6b858ff0382e09b7811f5", "card": "b-exp-t14", "t": 1798720365898, "type": "img"}}, {"id": "mybjpwigh8cl", "data": {"asset": "38903959f86246efa96d0097e216f93f", "card": "b-exp-t14", "t": 1798720458713, "type": "img"}}, {"id": "mybki3k46q88", "data": {"asset": "53ffafe859788dbce76742f91f5f5794", "card": "b-projects-t10", "t": 1798721774212, "type": "img"}}, {"id": "mybki586afgq", "data": {"asset": "8795b3c1169eef649e9e008a7e760d9d", "card": "b-projects-t10", "t": 1798721776374, "type": "img"}}, {"id": "mybki6nhb6fp", "data": {"asset": "cb1a6469331772f3c427246d1477f32f", "card": "b-projects-t10", "t": 1798721778221, "type": "img"}}, {"id": "mybki82n4var", "data": {"asset": "4216b81b9fe2e9158f4c7eff8805832f", "card": "b-projects-t10", "t": 1798721780063, "type": "img"}}, {"id": "mybkxvupsi0c", "data": {"sec": "projects", "t": 1798722510721, "type": "card"}}, {"id": "mybl8abvkhfe", "data": {"asset": "5a43208b1067c9e099eed19e90cf7c27", "card": "b-xmybkxvupsi0cb", "t": 1798722996043, "type": "img"}}, {"id": "mybll8zsh7ff", "data": {"sec": "research", "t": 1798723600840, "type": "card"}}, {"id": "myblm42dys1n", "data": {"sec": "research", "t": 1798723641109, "type": "card"}}, {"id": "myblm5m60ihi", "data": {"sec": "research", "t": 1798723643118, "type": "card"}}, {"id": "myblo3w3jpb7", "data": {"sec": "research", "t": 1798723734195, "type": "card"}}, {"id": "mybmikxgma6t", "data": {"asset": "73a7e937c191b2440fe94ac726fb7eb7", "card": "b-compete-t3", "t": 1798725155956, "type": "img"}}, {"id": "mybmis49v83b", "data": {"asset": "2f40efc97aa4bf4430e1c65270e7d4ac", "card": "b-compete-t3", "t": 1798725165273, "type": "img"}}, {"id": "mybmmggx6zun", "data": {"asset": "9c40caf68b6a9cc8e433a49e26a3fa17", "card": "b-compete-t3", "t": 1798725336802, "type": "img"}}, {"id": "mybmmypm0bqu", "data": {"asset": "f92e2a34cfe1642cac17971811660559", "card": "b-compete-t3", "t": 1798725360443, "type": "img"}}]};
+window.claude={use:async n=>n==='db'?{collection:c=>({onSnapshot:f=>f({docs:SAVED[c].map(d=>({id:d.id,data:()=>d.data}))})})}:n==='user'?{canEdit:async()=>false}:null};
+addEventListener('load',()=>document.querySelectorAll('.off,#tg,#bar,#font').forEach(n=>n.remove()));
+</script>
+<script>
+const $=id=>document.getElementById(id), body=document.body, msg=t=>$('msg').textContent=t;
+const sections=[...document.querySelectorAll('section,footer')];
+sections.forEach(s=>{
+  s.querySelectorAll('h1,h2,h3,p,li').forEach((e,i)=>{if(!e.dataset.k&&!e.querySelector('a')&&!e.closest('[data-noedit]'))e.dataset.k=s.id+'-n'+i});
+  s.querySelectorAll('img:not([data-deco])').forEach((e,i)=>{if(!e.dataset.img)e.dataset.img=s.id+'-n'+i});
+  const x=document.createElement('div');x.className='extras';
+  const a=document.createElement('div');a.className='add';
+  const b=document.createElement('button');b.textContent='+ ข้อความ';b.onclick=()=>add(s.id);a.append(b);a.dataset.sec=s.id;
+  s.append(x,a);
+});
+document.documentElement.classList.add('js');
+// product slider: moves by itself, can be swiped
+const shop=document.querySelector('.shop'),dots=document.querySelector('.dots');
+let cur=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,hold=0,inView=false;
+const items=()=>[...shop.children].filter(t=>!t.classList.contains('off'));
+const go=n=>{const t=items()[n];if(t)shop.scrollTo({left:t.offsetLeft-shop.offsetLeft-(shop.clientWidth-t.offsetWidth)/2,behavior:'smooth'})};
+function buildDots(){const n=items().length;if(dots.children.length!==n){dots.textContent='';for(let x=0;x<n;x++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','สินค้าที่ '+(x+1));d.onclick=()=>{hold=Date.now();go(x)};dots.append(d)}}mark()}
+function mark(){const mid=shop.getBoundingClientRect().left+shop.clientWidth/2;let best=1e9;const list=items();
+  list.forEach((t,n)=>{const r=t.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<best){best=d;cur=n}});
+  list.forEach((t,n)=>{t.classList.toggle('on',n===cur);dots.children[n]?.classList.toggle('on',n===cur)})}
+shop.style.position='relative';shop.addEventListener('scroll',mark,{passive:true});
+['pointerdown','touchstart','wheel'].forEach(ev=>shop.addEventListener(ev,()=>hold=Date.now(),{passive:true}));
+new IntersectionObserver(es=>inView=es[0].isIntersecting,{threshold:.5}).observe(shop);
+setInterval(()=>{if(paused||!inView||document.body.classList.contains('editing')||!$('zoom').hidden||Date.now()-hold<2500)return;go((cur+1)%(items().length||1))},1500);
+go(0);buildDots();
+const pb=document.querySelector('.pause'),label=()=>pb.textContent=paused?'เลื่อนอัตโนมัติ':'หยุดเลื่อนอัตโนมัติ';
+pb.onclick=()=>{paused=!paused;hold=0;label()};label();
+// tap to play: phones in Low Power Mode refuse autoplay
+document.querySelectorAll('.clip video').forEach(v=>{const b=document.createElement('button');b.type='button';b.className='tap';b.textContent='▶';b.setAttribute('aria-label','เล่นคลิป');v.after(b);
+  const go=()=>v.play().catch(()=>{});b.onclick=go;v.onclick=()=>v.paused?go():v.pause();
+  v.addEventListener('playing',()=>v.parentNode.classList.add('on'));v.addEventListener('pause',()=>v.parentNode.classList.remove('on'))});
+document.addEventListener('touchend',()=>document.querySelectorAll('.clip video').forEach(v=>{if(v.dataset.see&&v.src&&v.paused&&!v.dataset.tried){v.dataset.tried=1;v.play().catch(()=>{delete v.dataset.tried})}}),{passive:true});
+// clips play by themselves (muted) while on screen
+const play=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v.dataset.see=e.isIntersecting?1:'';if(e.isIntersecting&&v.src&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});else v.pause()}),{threshold:.4});
+function setClip(k,url){const v=document.querySelector('[data-vid="'+CSS.escape(k)+'"]');if(!v)return;const box=v.parentNode;
+  if(v.getAttribute('src')!==url+'#t=0.1'){v.muted=true;v.src=url+'#t=0.1';box.querySelector('.snd').textContent='เปิดเสียง'}
+  box.classList.add('has');box.querySelector('label span').textContent='เปลี่ยนคลิป';play.unobserve(v);play.observe(v)}
+document.querySelectorAll('.clip').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.snd'),i=c.querySelector('input');
+  b.onclick=()=>{const m=!v.muted;document.querySelectorAll('.clip video').forEach(o=>{o.muted=true;o.parentNode.querySelector('.snd').textContent='เปิดเสียง'});v.muted=m;b.textContent=m?'เปิดเสียง':'ปิดเสียง';v.play().catch(()=>{})};
+  v.onclick=()=>v.paused?v.play():v.pause();
+  i.onchange=()=>putClip(i,v.dataset.vid)});
+async function putClip(input,key){
+  const f=input.files[0];input.value='';if(!f)return;
+  if(!assets)return msg('หน้านี้อัปโหลดคลิปไม่ได้ ลองเปิดใน Safari หรือ Chrome แล้วล็อกอิน');
+  if(!/^video\/(mp4|webm)$/.test(f.type))return msg('ไฟล์นี้ไม่ใช่ MP4 ให้บันทึกคลิปจาก TikTok แล้วลองใหม่');
+  if(f.size>32*1024*1024)return msg('คลิปใหญ่เกิน 32 MB ให้ตัดให้สั้นลงก่อน');
+  msg('กำลังอัปโหลดคลิป…');
+  try{const r=await assets.upload(f);await patch(key,{asset:r.id});setClip(key,r.url);msg('ใส่คลิปแล้ว')}
+  catch(e){msg('อัปโหลดคลิปไม่สำเร็จ ('+(e&&(e.code||e.message)||'ไม่ทราบสาเหตุ')+')')}
+}
+const zoom=$('zoom');zoom.onclick=()=>zoom.hidden=true;
+addEventListener('keydown',e=>{if(e.key==='Escape')zoom.hidden=true});
+document.addEventListener('click',e=>{const i=e.target.closest('main img:not([data-deco])');if(!editing&&i){zoom.querySelector('img').src=i.getAttribute('src');zoom.hidden=false}});
+
+$('copy').onclick=()=>navigator.clipboard.writeText('bunyapa.r@kkumail.com').then(()=>$('copy').textContent='คัดลอกแล้ว',()=>$('copy').textContent='bunyapa.r@kkumail.com');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;seen.unobserve(t);t.classList.add('in');
+  const n=t.querySelector('.num');if(!n||calm)return;const end=n.textContent,v=parseFloat(end.replace(/,/g,''));if(!isFinite(v)||!/^[\d.,]+$/.test(end))return;
+  const d=(end.split('.')[1]||'').length,t0=performance.now();let last=end;
+  const step=now=>{if(editing||n.textContent!==last)return;const k=Math.min(1,(now-t0)/1200);last=k<1?(v*k).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):end;n.textContent=last;if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)}),{threshold:.12});
+document.querySelectorAll('.post,.card,.stat').forEach(e=>{e.classList.add('pop');seen.observe(e)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+const menu=$('menu'),mb=$('mb'),setMenu=o=>{menu.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>setMenu(menu.hidden);menu.onclick=e=>e.target.closest('a')&&setMenu(false);
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.transform='scaleX('+h.scrollTop/(h.scrollHeight-h.clientHeight||1)+')'},{passive:true});
+
+let db,assets,editing=false;
+const fail=e=>msg('บันทึกไม่สำเร็จ: '+(e&&e.message||'ลองอีกครั้ง'));
+const save=(path,data)=>db.doc(path).set(data).then(()=>msg('บันทึกแล้ว'),fail);
+
+const E={};
+const patch=(k,v)=>{E[k]={...E[k],...v};return save('edits/'+k,E[k])};
+function applyEdits(docs){docs.forEach(d=>E[d.id]={...d.data()});render()}
+function render(){
+  Object.entries(E).forEach(([k,v])=>{
+    if(k==='font'){document.documentElement.style.setProperty('--f','"'+v.v+'"');$('font').value=v.v;return}
+    if(v.asset&&/^vid\d$/.test(k))return setClip(k,MEDIA(v.asset));
+    const t=document.querySelector('[data-k="'+CSS.escape(k)+'"]');
+    if(t&&typeof v.text==='string'&&t!==document.activeElement){t.textContent=v.text;t.style.display=!v.text&&!editing?'none':''}
+    const i=document.querySelector('[data-img="'+CSS.escape(k)+'"]');
+    if(i&&v.asset){const u=MEDIA(v.asset);if(i.getAttribute('src')!==u){i.closest('.temp')?.querySelector('figcaption:not(:has(p))')?.remove();i.closest('.temp')?.classList.remove('temp');i.src=u}}
+  });
+  document.querySelectorAll('[data-list]').forEach(box=>{const o=E['o-'+box.dataset.list];if(!o||!o.ids)return;
+    const now=[...box.children],rank=n=>{const x=o.ids.indexOf(n.dataset.u);return x<0?999:x},want=[...now].sort((a,b)=>rank(a)-rank(b));
+    if(want.some((n,x)=>n!==now[x]))want.forEach(n=>box.append(n))});
+  document.querySelectorAll('[data-u]').forEach(n=>n.classList.toggle('off',!!E[n.dataset.u]?.off));
+  document.querySelectorAll('[data-k]').forEach(n=>{const k=n.dataset.k;n.classList.toggle('off',!!(E['t-'+k]?.off||(n.dataset.u&&E[n.dataset.u]?.off)));
+    const z=E[k]?.size;if(n.dataset.z===String(z||1))return;n.dataset.z=z||1;n.style.fontSize='';
+    if(z&&z!==1)n.style.fontSize=parseFloat(getComputedStyle(n).fontSize)*z+'px'});
+  buildDots();
+}
+let last=[];
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const blob=a=>MEDIA(a);
+const textNode=(tag,cls,key,def)=>{const n=el(tag,cls,E[key]?.text??def);n.dataset.k=key;if(editing)n.contentEditable='true';return n};
+function photo(key,asset){const w=el('span','ph'),i=el('img');i.alt='รูปผลงาน';i.src=blob(asset);i.dataset.img=key;w.dataset.u='p-'+key;w.append(i,delPhoto(w.dataset.u));return w}
+function delPhoto(u){const b=el('button','pdel','ลบรูป');b.type='button';b.onclick=()=>{patch(u,{off:Date.now()});render();document.querySelector('[data-a=undo]').disabled=false};return b}
+function delCard(c){const b=el('button','cdel','🗑 ลบการ์ดนี้');b.type='button';b.onclick=()=>{patch(c.dataset.u,{off:Date.now()});document.activeElement.blur();render();msg('ลบแล้ว ถ้าลบพลาดกด "กู้คืนที่ลบ"');document.querySelector('[data-a=undo]').disabled=false};
+  const row=el('div','cbar');[['↑ ขึ้น',-1],['↓ ลง',1]].forEach(([t,d])=>{const m=el('button','cmove',t);m.type='button';m.onclick=()=>{select(c);move(d)};row.append(m)});row.append(b);c.prepend(row)}
+function addPicker(card){const key=card.dataset.u;if(!card.querySelector('.gallery')){const g=el('div','gallery');g.dataset.of=key;card.querySelector('.body').append(g,picker('newpic morepic','+ เพิ่มรูปในการ์ดนี้ (เลือกหลายรูปได้)',{card:key},true))}}
+function drawExtra(docs){
+  [...docs].sort((a,b)=>a.data().t-b.data().t).forEach(d=>{
+    const v=d.data(),id='x'+d.id,s=$(v.sec);
+    if(document.querySelector('[data-x="'+CSS.escape(d.id)+'"]'))return;
+    let n,into;
+    if(v.type==='img'&&v.card){into=document.querySelector('.gallery[data-of="'+CSS.escape(v.card)+'"]');if(!into)return;n=photo(id,v.asset)}
+    else if(v.type==='li'){into=document.querySelector('[data-k="'+CSS.escape(v.list)+'"]')?.parentNode;if(!into)return;n=textNode('li','',id,'หัวข้อใหม่')}
+    else if(!s)return;
+    else if(v.type==='card'){into=s.querySelector('.posts')||s.querySelector('.grid');if(!into)return;
+      const small=!s.querySelector('.posts');n=el(small?'div':'article',small?'card':'post');n.dataset.u='b-'+id+'b';
+      const body=el('div',small?'':'body');
+      if(small)body.append(textNode('h3','',id+'b','หัวข้อการ์ด'),textNode('p','',id+'d','รายละเอียด'));
+      else body.append(textNode('p','pill',id+'a','ช่วงเวลา'),textNode('h3','',id+'b','ชื่อกิจกรรม'),textNode('p','cat',id+'c','หน้าที่'),textNode('p','',id+'d','รายละเอียดสิ่งที่ทำ'));
+      n.append(body);delCard(n);n.dataset.x=d.id;into.append(n);if(!small)addPicker(n);return}
+    else if(v.type==='item'){into=s.querySelector('.shop');if(!into)return;n=el('figure','item');n.dataset.u='b-'+id+'a';
+      const i=el('img');i.alt='สินค้า';i.src=blob(v.asset);i.dataset.img=id;const c=el('figcaption');c.append(textNode('p','',id+'a','ชื่อสินค้า'));n.append(i,c);delCard(n)}
+    else{into=s.querySelector('.extras');n=el('div','extra');n.dataset.u='b-'+id;
+      n.append(v.type==='img'?photo(id,v.asset):textNode('p','',id,v.text))}
+    n.dataset.x=d.id;into.append(n);
+  });
+  render();
+}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const addDoc=data=>db?db.doc('extra/'+newId()).set({...data,t:Date.now()}).then(()=>msg('เพิ่มแล้ว'),fail):msg('ยังเชื่อมต่อไม่ได้ ลองรีเฟรช');
+function add(sec){return addDoc({sec,type:'text',text:'พิมพ์ข้อความที่นี่'})}
+// a phone photo is resized and saved as JPEG, so large or unusual formats still upload
+async function shrink(f){
+  if(f.type==='image/gif')return f;
+  try{const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode();
+    const k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');
+    c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    return await new Promise(r=>c.toBlob(b=>r(b||f),'image/jpeg',.86));
+  }catch(e){return f}
+}
+async function put(input,target){
+  const files=[...input.files];input.value='';if(!files.length)return;
+  if(!assets)return msg('หน้านี้อัปโหลดรูปไม่ได้ ลองเปิดลิงก์ใน Safari หรือ Chrome แล้วล็อกอิน');
+  let n=0;
+  try{for(const f of files){msg('กำลังอัปโหลดรูป '+(++n)+'/'+files.length+'…');
+    const r=await assets.upload(await shrink(f));
+    if(target.key){await patch(target.key,{asset:r.id});render()}
+    else await addDoc(target.card?{type:'img',card:target.card,asset:r.id}:{sec:target.sec,type:target.type||'img',asset:r.id});
+  }msg('ใส่รูปแล้ว')}
+  catch(e){msg('อัปโหลดรูปไม่สำเร็จ ('+(e&&(e.code||e.message)||'ไม่ทราบสาเหตุ')+')')}
+}
+function picker(cls,label,target,many){
+  const l=document.createElement('label');l.className=cls;const t=document.createElement('span');t.textContent=label;
+  const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=!!many;i.onchange=()=>put(i,target);l.append(t,i);return l;
+}
+document.querySelectorAll('img[data-img]').forEach(im=>{const w=document.createElement('span');w.className='ph';im.replaceWith(w);w.append(im,picker('chg','แตะเพื่อเปลี่ยนรูป',{key:im.dataset.img}))});
+document.querySelectorAll('.add[data-sec]').forEach(a=>a.append(picker('newpic','+ รูป',{sec:a.dataset.sec})));
+document.querySelectorAll('.vars span,.chip').forEach((n,i)=>n.dataset.k='tag-n'+i);
+document.querySelectorAll('.post,.card,.item,.stat').forEach(c=>{const f=c.querySelector('[data-k]');if(f)c.dataset.u='b-'+f.dataset.k});
+document.querySelectorAll('.posts,section .grid,.shop,.stats').forEach(box=>box.dataset.list=(box.closest('section')?.id||'stats')+'-'+box.classList[0]);
+document.querySelectorAll('.post img[data-img]').forEach(im=>{const w=im.parentNode,u='p-'+im.dataset.img,f=w.parentNode.tagName==='FIGURE'?w.parentNode:w;f.dataset.u=u;w.append(delPhoto(u))});
+document.querySelectorAll('.post').forEach(addPicker);
+document.querySelectorAll('[data-list]>[data-u]').forEach(delCard);
+[['research','+ การ์ดผลงาน'],['compete','+ การ์ดแข่งขัน'],['projects','+ การ์ดโครงการ'],['exp','+ การ์ดกิจกรรม'],['about','+ การ์ด']].forEach(([id,label])=>{const b=el('button','',label);b.type='button';b.onclick=()=>addDoc({sec:id,type:'card'});[...$(id).querySelectorAll('.add')].pop().prepend(b)});
+[['research','+ เพิ่มการ์ดผลงาน'],['compete','+ เพิ่มการ์ดแข่งขัน'],['projects','+ เพิ่มการ์ดโครงการ'],['exp','+ เพิ่มการ์ดกิจกรรม']].forEach(([id,label])=>{const w=el('div','add'),b=el('button','',label);b.type='button';b.onclick=()=>addDoc({sec:id,type:'card'});w.style.margin='0 0 4px';w.append(b);$(id).querySelector('.posts').before(w)});
+$('brand').querySelector('.add').prepend(picker('newpic','+ สินค้า (เลือกรูป)',{sec:'brand',type:'item'},true));
+document.querySelector('.report')?.append(Object.assign(delPhoto('p-report'),{textContent:'เอารายงานออก'}));
+document.querySelector('.pages')?.addEventListener('click',e=>{if(!editing&&e.target.tagName==='IMG'){zoom.querySelector('img').src=e.target.getAttribute('src');zoom.hidden=false}});
+let sel=null;
+const card=()=>sel&&sel.closest('.post,.card,.item,.stat,.extra');
+function select(n){document.querySelector('.sel')?.classList.remove('sel');sel=n;const c=card();if(c)c.classList.add('sel');
+  const text=!!(sel&&sel.dataset.k),on={smaller:text,bigger:text,deltext:text,line:!!(c&&c.querySelector('ul li[data-k]')),delcard:!!c,up:!!c,down:!!c,undo:Object.values(E).some(v=>v.off)};
+  document.querySelectorAll('[data-a]').forEach(b=>b.disabled=!on[b.dataset.a])}
+document.addEventListener('click',e=>{if(!editing||e.target.closest('#bar,label,.pdel,.cbar,.add'))return;const n=e.target.closest('[data-k]')||e.target.closest('.post,.card,.item,.stat,.extra');if(n)select(n)});
+$('bar').addEventListener('pointerdown',e=>{if(e.target.closest('button'))e.preventDefault()});
+const acts={
+  smaller:()=>resize(-.1),bigger:()=>resize(.1),
+  deltext:()=>{patch('t-'+sel.dataset.k,{off:Date.now()});document.activeElement.blur();render();select(null);msg('ลบแล้ว กด "กู้คืนที่ลบ" ได้')},
+  delcard:()=>{const c=card();patch(c.dataset.u,{off:Date.now()});document.activeElement.blur();render();select(null);msg('ลบการ์ดแล้ว กด "กู้คืนที่ลบ" ได้')},
+  line:()=>{const li=card().querySelector('ul li[data-k]');addDoc({type:'li',list:li.dataset.k})},
+  up:()=>move(-1),down:()=>move(1),
+  undo:()=>{const last=Object.entries(E).filter(([,v])=>v.off).sort((a,b)=>b[1].off-a[1].off)[0];if(last){patch(last[0],{off:0});render();select(sel);msg('กู้คืนแล้ว')}}
+};
+document.querySelectorAll('[data-a]').forEach(b=>{b.type='button';b.onclick=()=>{if(b.dataset.a==='undo'||sel)acts[b.dataset.a]()}});
+function resize(d){const k=sel.dataset.k,z=Math.round(Math.min(2.2,Math.max(.6,(E[k]?.size||1)+d))*10)/10;patch(k,{size:z});render();msg('ขนาดตัวหนังสือ '+Math.round(z*100)+'%')}
+function move(d){const c=card(),box=c.closest('[data-list]');if(!box||c.parentNode!==box)return msg('การ์ดนี้เลื่อนไม่ได้');
+  const list=[...box.children].filter(n=>!n.classList.contains('off')),to=list[list.indexOf(c)+d];if(!to)return msg('สุดแถวแล้ว');
+  document.activeElement.blur();d<0?to.before(c):to.after(c);patch('o-'+box.dataset.list,{ids:[...box.children].map(n=>n.dataset.u)});render();c.scrollIntoView({block:'center'})}
+$('tg').onclick=()=>{
+  editing=!editing;body.classList.toggle('editing',editing);
+  $('tg').textContent=editing?'เสร็จสิ้น':'แก้ไขหน้าเว็บ';$('font').hidden=!editing;
+  document.querySelectorAll('[data-k]').forEach(e=>{e.contentEditable=editing?'true':'false';if(editing)e.style.display=''});
+  select(null);
+  msg(editing?(assets?'แตะข้อความเพื่อพิมพ์ แตะรูปเพื่อเปลี่ยน':'แก้ข้อความได้ แต่หน้านี้อัปโหลดรูปไม่ได้ ลองเปิดใน Safari หรือ Chrome'):'');
+};
+document.addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if(editing&&k&&e.target.dataset.before!==e.target.innerText)patch(k,{text:e.target.innerText.trim()})});
+document.addEventListener('focusin',e=>{if(e.target.dataset&&e.target.dataset.k)e.target.dataset.before=e.target.innerText});
+document.addEventListener('paste',e=>{if(editing&&e.target.isContentEditable){e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))}});
+$('font').onchange=()=>{document.documentElement.style.setProperty('--f','"'+$('font').value+'"');save('edits/font',{v:$('font').value})};
+
+(async()=>{
+  if(!window.claude)return;
+  db=await window.claude.use('db');if(!db)return;
+  db.collection('edits').onSnapshot(s=>applyEdits(s.docs),()=>msg('โหลดการแก้ไขไม่สำเร็จ'));
+  db.collection('extra').onSnapshot(s=>drawExtra(s.docs),()=>{});
+  const user=await window.claude.use('user');
+  if(user&&await user.canEdit()){assets=await window.claude.use('assets');$('bar').style.display='flex';document.body.classList.add('owner')}
+})();
+</script>
+
+
+</body></html>
