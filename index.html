@@ -18,43 +18,6 @@ a{color:var(--blue)}
 .plan>div{padding:12px 0;border-top:1px solid #d5e6f8}.plan>div:first-child{border-top:0}.plan h4{color:var(--blue);font-size:16px;margin:0 0 2px}#brand .plan p{margin:0;line-height:1.6}
 .tap{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a1c38;font-size:24px;cursor:pointer}.clip:not(.has) .tap,.clip.on .tap,body.editing .tap{display:none}
 
-/* polish */
-h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;word-break:normal}
-p,li{text-wrap:pretty;overflow-wrap:break-word}
-#home h1{font-size:clamp(26px,8vw,56px)}
-.cap .who{font:700 15px/1.15 var(--f),sans-serif;color:var(--navy);text-decoration:none;white-space:nowrap}
-.cap .who small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
-@media(max-width:700px){#home{text-align:center}#home>div:first-child .links{justify-content:center}#home .lead{margin-inline:auto}}
-.face{transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.face::before{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.face img{transition:box-shadow .35s}
-.face:hover,.face:focus,.face:active{transform:translateY(-8px) rotate(-1.5deg) scale(1.03)}
-.face:hover::before,.face:focus::before,.face:active::before{transform:translate(6px,6px) rotate(4deg)}
-.face:hover img,.face:focus img,.face:active img{box-shadow:0 18px 34px rgba(18,48,92,.28)}
-#works{padding:40px 0 8px;text-align:center;scroll-margin-top:80px}
-#works h2::after{margin-inline:auto}
-#works>p{color:var(--blue);font-size:15px;margin-bottom:18px}
-.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left}
-.wg a{display:block;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #cfe2f6;text-decoration:none;box-shadow:0 8px 22px rgba(18,48,92,.08);transition:transform .25s,box-shadow .25s}
-.wg a:hover,.wg a:active{transform:translateY(-5px);box-shadow:0 16px 30px rgba(18,48,92,.18)}
-.wg a:first-child{grid-column:1/-1}
-.wg img{display:block;width:100%;height:110px;object-fit:cover}
-.wg a:first-child img{height:170px}
-.wg span{display:block;padding:10px 12px 12px}
-.wg i{font:700 11px var(--f),sans-serif;color:#fff;background:var(--navy);border-radius:6px;padding:1px 7px}
-.wg b{display:block;color:var(--navy);font-size:15px;line-height:1.35;margin-top:6px}
-.wg em{display:block;font-style:normal;font-size:12px;color:var(--blue)}
-@media(min-width:800px){.wg{grid-template-columns:repeat(5,1fr)}.wg a:first-child{grid-column:auto}.wg a:first-child img{height:110px}}
-footer#contact{position:relative;overflow:hidden;padding:72px 20px 28px;margin-top:40px;background:linear-gradient(160deg,#0d2347,#1d64b5)}
-footer#contact::before,footer#contact::after{content:"";position:absolute;border-radius:50%;background:rgba(156,203,242,.16);width:260px;height:260px;top:-90px;right:-80px}
-footer#contact::after{width:180px;height:180px;top:auto;right:auto;bottom:-60px;left:-60px}
-.end{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:36px 22px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
-.end .ty{display:block;font:italic 700 clamp(38px,11vw,60px)/1.2 Georgia,serif;color:var(--sky);margin-bottom:6px}
-.end p{margin-bottom:10px}
-.end .act{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:280px}
-.end .act a,.end .act #copy{display:block;width:100%;margin:0;padding:12px;border-radius:999px;font:700 15px var(--f),sans-serif;text-decoration:none;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);cursor:pointer}
-.end .act a:first-child{background:#fff;color:var(--navy);border-color:#fff}
-.up{position:relative;z-index:1;display:inline-block;margin-top:26px;color:#dbeafe;font-size:14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -240,7 +203,6 @@ footer{background:var(--navy);color:#fff;padding:56px 20px;text-align:center}foo
 <figure class="item"><img src="img/k_pouch.jpg" alt="กระเป๋าจิ๋วลูกชิ้นนารูโตะ" data-img="brand-i5"><figcaption><p data-k="brand-t8">กระเป๋าจิ๋วลูกชิ้นนารูโตะ</p></figcaption></figure>
 </div>
 <div class="dots" data-noedit></div>
-<button class="pause" type="button">หยุดเลื่อนอัตโนมัติ</button>
 <div class="tt"><h3 data-k="tt-t0">TikTok @kaymilk.x</h3><p data-k="tt-t1">คลิปจากร้าน KAYMILK.TX</p><div class="clips" data-noedit><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid0"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 1<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid1"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 2<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div><div class="clip"><video muted loop playsinline preload="metadata" data-vid="vid2"></video><button type="button" class="snd">เปิดเสียง</button><label><span>+ ใส่คลิป 3<br>(MP4)</span><input type="file" accept="video/mp4,video/webm"></label></div></div><p class="links"><a href="https://www.tiktok.com/@kaymilk.x" target="_blank" rel="noopener">ดูช่อง TikTok</a></p></div>
 <div class="grid" style="margin-top:22px">
 <div class="card"><img data-deco="" class="st corner" src="img/st_cherry.png" alt=""><h3 data-k="brand-t9">วิเคราะห์ธุรกิจ</h3><div class="plan"><div><h4 data-k="brand-t15">จุดขาย</h4><p data-k="brand-t10">ลายและคาแรกเตอร์ของตัวเอง</p></div><div><h4 data-k="brand-t16">กลุ่มเป้าหมาย</h4><p data-k="brand-t17">คนที่ชอบของน่ารักและชอบตกแต่งของใช้</p></div><div><h4 data-k="brand-t18">ช่องทาง</h4><p data-k="brand-t19">โปรโมทผ่าน Instagram และ TikTok ปิดการขายผ่าน Shopee</p></div><div><h4 data-k="brand-t20">โจทย์ของร้าน</h4><p data-k="brand-t21">คอนเทนต์มีคนเห็นแล้ว ขั้นต่อไปคือเปลี่ยนคนดูให้เป็นคนซื้อ</p></div></div></div>
@@ -290,8 +252,8 @@ footer{background:var(--navy);color:#fff;padding:56px 20px;text-align:center}foo
 </section>
 </main>
 
-<footer id="contact"><div class="end"><span class="ty" data-noedit>Thank you</span><h2 data-k="contact-t0">ติดต่อ</h2><p data-k="contact-t1">ยินดีรับโอกาสฝึกงานและพร้อมเรียนรู้จากการทำงานจริง</p><p data-k="contact-t2">bunyapa.r@kkumail.com
-096-078-1708</p><div class="act" data-noedit><a href="mailto:bunyapa.r@kkumail.com" target="_blank">ส่งอีเมล</a><a href="tel:0960781708">โทรหาฉัน</a><button id="copy" type="button">คัดลอกอีเมล</button></div></div><a class="up" href="#home" data-noedit>↑ กลับขึ้นด้านบน</a></footer>
+<footer id="contact"><div class="end"><span class="ty" data-noedit aria-label="Thank you"><i aria-hidden="true" style="--d:0.00s">T</i><i aria-hidden="true" style="--d:0.09s">h</i><i aria-hidden="true" style="--d:0.18s">a</i><i aria-hidden="true" style="--d:0.27s">n</i><i aria-hidden="true" style="--d:0.36s">k</i><i aria-hidden="true" style="--d:0.45s">&nbsp;</i><i aria-hidden="true" style="--d:0.54s">y</i><i aria-hidden="true" style="--d:0.63s">o</i><i aria-hidden="true" style="--d:0.72s">u</i></span><h2 data-k="contact-t0">ติดต่อ</h2><p data-k="contact-t1">ยินดีรับโอกาสฝึกงานและพร้อมเรียนรู้จากการทำงานจริง</p><p data-k="contact-t2">bunyapa.r@kkumail.com
+096-078-1708</p><div class="act" data-noedit><a href="mailto:bunyapa.r@kkumail.com" target="_blank">ส่งอีเมล</a><button id="copy" type="button">คัดลอกอีเมล</button></div></div><a class="up" href="#home" data-noedit>↑ กลับขึ้นด้านบน</a></footer>
 
 <style>
 #bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
@@ -342,6 +304,70 @@ body.editing{padding-bottom:230px}
 .pages{max-height:70vh;overflow-y:auto;margin-top:12px;padding:8px;border-radius:14px;background:var(--pale);border:1px solid #d5e6f8}
 .pages img{width:100%;border-radius:6px;margin-bottom:8px;box-shadow:0 3px 10px rgba(18,48,92,.14);background:#fff;aspect-ratio:1000/1414}
 .report .pdel{position:static;margin-top:8px}
+
+/* polish */
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;word-break:normal}
+p,li{text-wrap:pretty;overflow-wrap:break-word}
+#home h1{font-size:clamp(26px,8vw,56px)}
+.cap .who{font:700 15px/1.15 var(--f),sans-serif;color:var(--navy);text-decoration:none;white-space:nowrap}
+.cap .who small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue)}
+@media(max-width:700px){#home{text-align:center}#home>div:first-child .links{justify-content:center}#home .lead{margin-inline:auto}}
+.face{transition:transform .35s cubic-bezier(.3,1.6,.5,1);cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.face::before{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.face img{transition:box-shadow .35s}
+.face:hover,.face:focus,.face:active{transform:translateY(-8px) rotate(-1.5deg) scale(1.03)}
+.face:hover::before,.face:focus::before,.face:active::before{transform:translate(6px,6px) rotate(4deg)}
+.face:hover img,.face:focus img,.face:active img{box-shadow:0 18px 34px rgba(18,48,92,.28)}
+#works{padding:40px 0 8px;text-align:center;scroll-margin-top:80px}
+#works h2::after{margin-inline:auto}
+#works>p{color:var(--blue);font-size:15px;margin-bottom:18px}
+.wg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:left}
+.wg a{display:block;overflow:hidden;border-radius:18px;background:#fff;border:1px solid #cfe2f6;text-decoration:none;box-shadow:0 8px 22px rgba(18,48,92,.08);transition:transform .25s,box-shadow .25s}
+.wg a:hover,.wg a:active{transform:translateY(-5px);box-shadow:0 16px 30px rgba(18,48,92,.18)}
+.wg a:first-child{grid-column:1/-1}
+.wg img{display:block;width:100%;height:110px;object-fit:cover}
+.wg a:first-child img{height:170px}
+.wg span{display:block;padding:10px 12px 12px}
+.wg i{font:700 11px var(--f),sans-serif;color:#fff;background:var(--navy);border-radius:6px;padding:1px 7px}
+.wg b{display:block;color:var(--navy);font-size:15px;line-height:1.35;margin-top:6px}
+.wg em{display:block;font-style:normal;font-size:12px;color:var(--blue)}
+@media(min-width:800px){.wg{grid-template-columns:repeat(5,1fr)}.wg a:first-child{grid-column:auto}.wg a:first-child img{height:110px}}
+footer#contact{position:relative;overflow:hidden;padding:72px 20px 28px;margin-top:40px;background:linear-gradient(160deg,#0d2347,#1d64b5)}
+footer#contact::before,footer#contact::after{content:"";position:absolute;border-radius:50%;background:rgba(156,203,242,.16);width:260px;height:260px;top:-90px;right:-80px}
+footer#contact::after{width:180px;height:180px;top:auto;right:auto;bottom:-60px;left:-60px}
+.end{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:36px 22px;border-radius:28px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.end .ty{display:block;font:italic 700 clamp(38px,11vw,60px)/1.2 Georgia,serif;color:var(--sky);margin-bottom:6px}
+.end p{margin-bottom:10px}
+.end .act{display:flex;flex-direction:column;gap:10px;margin:20px auto 0;max-width:280px}
+.end .act a,.end .act #copy{display:block;width:100%;margin:0;padding:12px;border-radius:999px;font:700 15px var(--f),sans-serif;text-decoration:none;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);cursor:pointer}
+.end .act a:first-child{background:#fff;color:var(--navy);border-color:#fff}
+.up{position:relative;z-index:1;display:inline-block;margin-top:26px;color:#dbeafe;font-size:14px;text-decoration:none}
+
+.shop{scroll-snap-type:none}
+footer#contact{padding:46px 16px 18px;margin-top:24px}
+footer#contact::before{width:170px;height:170px;top:-60px;right:-50px;animation:drift 7s ease-in-out infinite alternate}
+footer#contact::after{width:120px;height:120px;bottom:-40px;left:-40px;animation:drift 9s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-30px,24px) scale(1.15)}}
+.end{max-width:420px;padding:20px 16px;border-radius:22px}
+.end .ty{font-size:34px;margin-bottom:0}
+.end .ty i{display:inline-block;animation:wave 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes wave{0%,60%,100%{transform:none;color:var(--sky)}30%{transform:translateY(-9px);color:#fff}}
+.end h2{font-size:18px}.end h2::after{display:none}
+.end p{font-size:13px!important;margin-bottom:4px;line-height:1.6}
+.end .act{flex-direction:row;max-width:300px;margin-top:12px}
+.end .act a,.end .act #copy{padding:8px;font-size:13px;transition:transform .2s}
+.end .act a:active,.end .act #copy:active{transform:scale(.94)}
+.up{margin-top:14px;font-size:13px}
+/* activity timeline */
+#exp .posts::after{content:"";position:absolute;left:7px;top:8px;width:3px;height:var(--p,0px);border-radius:2px;background:linear-gradient(var(--sky),var(--blue));box-shadow:0 0 10px var(--blue)}
+#exp .post::before{z-index:1;transition:background .3s,transform .4s cubic-bezier(.3,2,.5,1),box-shadow .3s}
+#exp .post.lit::before{background:var(--blue);transform:scale(1.25);box-shadow:0 0 0 6px rgba(29,100,181,.18)}
+.js #exp .post{opacity:0;transform:translateX(46px) rotate(1.5deg);transition:opacity .6s,transform .7s cubic-bezier(.25,1.4,.5,1)}
+.js #exp .post.lit{opacity:1;transform:none}
+.js #exp .post li{opacity:0;transform:translateX(18px);transition:.45s}
+.js #exp .post.lit li{opacity:1;transform:none}
+#exp li:nth-child(2){transition-delay:.15s}#exp li:nth-child(3){transition-delay:.3s}#exp li:nth-child(4){transition-delay:.45s}
+.js .editing #exp .post,.js .editing #exp .post li{opacity:1;transform:none}
 </style>
 <div id="zoom" hidden=""><img data-deco="" alt=""><button type="button">ปิด</button></div>
 <div id="bar"><div class="tools"><button data-a="smaller">ก−</button><button data-a="bigger">ก+</button><button data-a="deltext">ลบข้อความ</button><button data-a="line">+ บรรทัด</button><button data-a="delcard">ลบการ์ด</button><button data-a="up">↑ เลื่อน</button><button data-a="down">↓ เลื่อน</button><button data-a="undo">กู้คืนที่ลบ</button></div><button id="tg">แก้ไขหน้าเว็บ</button><select id="font" aria-label="ฟอนต์" hidden=""><option>Sarabun</option><option>Noto Sans Thai</option><option>IBM Plex Sans Thai</option><option>Anuphan</option></select><div id="msg" role="status"></div></div>
@@ -366,19 +392,29 @@ document.documentElement.classList.add('js');
 // product slider: moves by itself, can be swiped
 const shop=document.querySelector('.shop'),dots=document.querySelector('.dots');
 let cur=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,hold=0,inView=false;
-const items=()=>[...shop.children].filter(t=>!t.classList.contains('off'));
+const all=()=>[...shop.children].filter(t=>!t.classList.contains('off'));
+const items=()=>all().filter(t=>!t.classList.contains('clone'));
 const go=n=>{const t=items()[n];if(t)shop.scrollTo({left:t.offsetLeft-shop.offsetLeft-(shop.clientWidth-t.offsetWidth)/2,behavior:'smooth'})};
-function buildDots(){const n=items().length;if(dots.children.length!==n){dots.textContent='';for(let x=0;x<n;x++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','สินค้าที่ '+(x+1));d.onclick=()=>{hold=Date.now();go(x)};dots.append(d)}}mark()}
-function mark(){const mid=shop.getBoundingClientRect().left+shop.clientWidth/2;let best=1e9;const list=items();
-  list.forEach((t,n)=>{const r=t.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<best){best=d;cur=n}});
-  list.forEach((t,n)=>{t.classList.toggle('on',n===cur);dots.children[n]?.classList.toggle('on',n===cur)})}
+function mark(){const mid=shop.getBoundingClientRect().left+shop.clientWidth/2;let best=1e9,at=0;const list=all(),n=items().length||1;
+  list.forEach((t,i)=>{const r=t.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<best){best=d;at=i}});
+  cur=at%n;list.forEach((t,i)=>t.classList.toggle('on',i===at));[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur))}
+// copies after the originals make the strip endless; they are removed while editing
+let sig='';
+function buildDots(){const list=items(),n=list.length,editing=document.body.classList.contains('editing');
+  const now=editing?'edit':list.map(t=>t.innerHTML).join('|');
+  if(now!==sig){sig=now;shop.querySelectorAll('.clone').forEach(c=>c.remove());
+    if(!editing)for(let r=0;r<2;r++)list.forEach(t=>{const c=t.cloneNode(true);c.classList.add('clone');c.setAttribute('aria-hidden','true');delete c.dataset.u;c.querySelectorAll('*').forEach(e=>{delete e.dataset.k;delete e.dataset.img;delete e.dataset.u});c.querySelectorAll('button,input,label').forEach(e=>e.remove());shop.append(c)})}
+  if(dots.children.length!==n){dots.textContent='';for(let x=0;x<n;x++){const d=document.createElement('button');d.type='button';d.setAttribute('aria-label','สินค้าที่ '+(x+1));d.onclick=()=>{hold=Date.now();go(x)};dots.append(d)}}mark()}
 shop.style.position='relative';shop.addEventListener('scroll',mark,{passive:true});
-['pointerdown','touchstart','wheel'].forEach(ev=>shop.addEventListener(ev,()=>hold=Date.now(),{passive:true}));
-new IntersectionObserver(es=>inView=es[0].isIntersecting,{threshold:.5}).observe(shop);
-setInterval(()=>{if(paused||!inView||document.body.classList.contains('editing')||!$('zoom').hidden||Date.now()-hold<2500)return;go((cur+1)%(items().length||1))},1500);
-go(0);buildDots();
-const pb=document.querySelector('.pause'),label=()=>pb.textContent=paused?'เลื่อนอัตโนมัติ':'หยุดเลื่อนอัตโนมัติ';
-pb.onclick=()=>{paused=!paused;hold=0;label()};label();
+['pointerdown','touchstart','touchmove','wheel'].forEach(ev=>shop.addEventListener(ev,()=>hold=Date.now(),{passive:true}));
+new IntersectionObserver(es=>inView=es[0].isIntersecting).observe(shop);
+let pos=0,flowT=0;
+function flow(t){const dt=Math.min(50,t-(flowT||t));flowT=t;
+  const first=items()[0],copy=shop.querySelector('.clone');
+  if(first&&copy&&inView&&$('zoom').hidden&&Date.now()-hold>1500){const w=copy.offsetLeft-first.offsetLeft;pos+=dt*.05;if(w>0&&pos>=w)pos-=w;shop.scrollLeft=pos}
+  else pos=shop.scrollLeft;
+  requestAnimationFrame(flow)}
+buildDots();setInterval(buildDots,600);requestAnimationFrame(flow);
 // tap to play: phones in Low Power Mode refuse autoplay
 document.querySelectorAll('.clip video').forEach(v=>{const b=document.createElement('button');b.type='button';b.className='tap';b.textContent='▶';b.setAttribute('aria-label','เล่นคลิป');v.after(b);
   const go=()=>v.play().catch(()=>{});b.onclick=go;v.onclick=()=>v.paused?go():v.pause();
@@ -562,4 +598,11 @@ $('font').onchange=()=>{document.documentElement.style.setProperty('--f','"'+$('
 </script>
 
 
+<script>
+// activity timeline: the line fills as you scroll and lights up each stop
+(()=>{const box=document.querySelector('#exp .posts');if(!box)return;let q=0;
+  const draw=()=>{q=0;const r=box.getBoundingClientRect(),mark=innerHeight*.72,p=Math.max(0,Math.min(r.height-16,mark-r.top));box.style.setProperty('--p',p+'px');
+    box.querySelectorAll('.post').forEach(c=>{if(c.offsetTop+28<=p+4)c.classList.add('lit')})};
+  const ask=()=>{if(!q)q=requestAnimationFrame(draw)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);setInterval(ask,800);ask()})();
+</script>
 </body></html>
